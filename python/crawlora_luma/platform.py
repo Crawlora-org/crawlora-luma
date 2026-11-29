@@ -7,7 +7,7 @@ from .async_client import AsyncCrawloraClient
 class LumaClient(CrawloraClient):
     """Synchronous Luma API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-luma-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-luma-python/0.2.0')
         super().__init__(*args, **kwargs)
 
     def calendar(self, **params: Any) -> Any:
@@ -91,7 +91,7 @@ class LumaClient(CrawloraClient):
 class AsyncLumaClient(AsyncCrawloraClient):
     """Asynchronous Luma API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-luma-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-luma-python/0.2.0')
         super().__init__(*args, **kwargs)
 
     async def calendar(self, **params: Any) -> Any:

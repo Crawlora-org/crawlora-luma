@@ -8,7 +8,7 @@ Official Crawlora client packages for the hosted Luma API. Access 13 API endpoin
 - Python: [`crawlora-luma`](python/README.md)
 - Go: [`github.com/Crawlora-org/crawlora-luma`](go.mod)
 - Ruby: [`crawlora-luma`](ruby/README.md)
-- Java: [`net.crawlora:crawlora-luma:0.1.0`](java/README.md)
+- Java: [`net.crawlora:crawlora-luma:0.2.0`](java/README.md)
 - PHP: [`crawlora/luma`](php/README.md)
 - Rust: [`crawlora-luma`](rust/README.md)
 

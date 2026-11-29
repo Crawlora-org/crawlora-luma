@@ -17,59 +17,27 @@ pub struct ModelAppResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelLumaCalendarDetailResponse {
-    #[serde(
-        rename = "avatar_palette",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "avatar_palette", default, skip_serializing_if = "Option::is_none")]
     pub avatar_palette: Option<serde_json::Value>,
     #[serde(rename = "calendar", default, skip_serializing_if = "Option::is_none")]
     pub calendar: Option<ModelLumaPublicCalendar>,
-    #[serde(
-        rename = "categories",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "categories", default, skip_serializing_if = "Option::is_none")]
     pub categories: Option<serde_json::Value>,
-    #[serde(
-        rename = "cover_image",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "cover_image", default, skip_serializing_if = "Option::is_none")]
     pub cover_image: Option<serde_json::Value>,
-    #[serde(
-        rename = "event_start_ats",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "event_start_ats", default, skip_serializing_if = "Option::is_none")]
     pub event_start_ats: Option<Vec<String>>,
-    #[serde(
-        rename = "featured_items",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "featured_items", default, skip_serializing_if = "Option::is_none")]
     pub featured_items: Option<Vec<ModelLumaEventEntry>>,
-    #[serde(
-        rename = "follower_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "follower_count", default, skip_serializing_if = "Option::is_none")]
     pub follower_count: Option<i64>,
-    #[serde(
-        rename = "has_upcoming_events",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "has_upcoming_events", default, skip_serializing_if = "Option::is_none")]
     pub has_upcoming_events: Option<bool>,
     #[serde(rename = "tags", default, skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<ModelLumaCalendarTag>>,
     #[serde(rename = "upcoming", default, skip_serializing_if = "Option::is_none")]
     pub upcoming: Option<ModelLumaPlaceEventsResponse>,
-    #[serde(
-        rename = "upcoming_event_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "upcoming_event_count", default, skip_serializing_if = "Option::is_none")]
     pub upcoming_event_count: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -81,11 +49,7 @@ pub struct ModelLumaCalendarLocation {
     pub city: Option<String>,
     #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
-    #[serde(
-        rename = "country_code",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "country_code", default, skip_serializing_if = "Option::is_none")]
     pub country_code: Option<String>,
     #[serde(rename = "place_id", default, skip_serializing_if = "Option::is_none")]
     pub place_id: Option<String>,
@@ -105,11 +69,7 @@ pub struct ModelLumaCalendarTag {
     pub color: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(
-        rename = "upcoming_event_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "upcoming_event_count", default, skip_serializing_if = "Option::is_none")]
     pub upcoming_event_count: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -121,11 +81,7 @@ pub struct ModelLumaCategoriesResponse {
     pub entries: Option<Vec<ModelLumaCategoryEntry>>,
     #[serde(rename = "has_more", default, skip_serializing_if = "Option::is_none")]
     pub has_more: Option<bool>,
-    #[serde(
-        rename = "next_cursor",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "next_cursor", default, skip_serializing_if = "Option::is_none")]
     pub next_cursor: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -135,71 +91,31 @@ pub struct ModelLumaCategoriesResponse {
 pub struct ModelLumaCategory {
     #[serde(rename = "api_id", default, skip_serializing_if = "Option::is_none")]
     pub api_id: Option<String>,
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "created_at", default, skip_serializing_if = "Option::is_none")]
     pub created_at: Option<String>,
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    #[serde(
-        rename = "event_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "event_count", default, skip_serializing_if = "Option::is_none")]
     pub event_count: Option<i64>,
-    #[serde(
-        rename = "hero_image_desktop_url",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "hero_image_desktop_url", default, skip_serializing_if = "Option::is_none")]
     pub hero_image_desktop_url: Option<String>,
     #[serde(rename = "icon_url", default, skip_serializing_if = "Option::is_none")]
     pub icon_url: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(
-        rename = "num_upcoming_events",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "num_upcoming_events", default, skip_serializing_if = "Option::is_none")]
     pub num_upcoming_events: Option<i64>,
-    #[serde(
-        rename = "page_title",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "page_title", default, skip_serializing_if = "Option::is_none")]
     pub page_title: Option<String>,
-    #[serde(
-        rename = "simple_icon_url",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "simple_icon_url", default, skip_serializing_if = "Option::is_none")]
     pub simple_icon_url: Option<String>,
     #[serde(rename = "slug", default, skip_serializing_if = "Option::is_none")]
     pub slug: Option<String>,
-    #[serde(
-        rename = "social_image_url",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "social_image_url", default, skip_serializing_if = "Option::is_none")]
     pub social_image_url: Option<String>,
-    #[serde(
-        rename = "subscriber_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "subscriber_count", default, skip_serializing_if = "Option::is_none")]
     pub subscriber_count: Option<i64>,
-    #[serde(
-        rename = "tint_color",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "tint_color", default, skip_serializing_if = "Option::is_none")]
     pub tint_color: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -209,29 +125,13 @@ pub struct ModelLumaCategory {
 pub struct ModelLumaCategoryDetailResponse {
     #[serde(rename = "category", default, skip_serializing_if = "Option::is_none")]
     pub category: Option<ModelLumaCategory>,
-    #[serde(
-        rename = "featured_calendars",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "featured_calendars", default, skip_serializing_if = "Option::is_none")]
     pub featured_calendars: Option<Vec<ModelLumaDiscoverCalendar>>,
-    #[serde(
-        rename = "num_upcoming_events",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "num_upcoming_events", default, skip_serializing_if = "Option::is_none")]
     pub num_upcoming_events: Option<i64>,
-    #[serde(
-        rename = "subscriber_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "subscriber_count", default, skip_serializing_if = "Option::is_none")]
     pub subscriber_count: Option<i64>,
-    #[serde(
-        rename = "timeline_calendars",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "timeline_calendars", default, skip_serializing_if = "Option::is_none")]
     pub timeline_calendars: Option<Vec<ModelLumaDiscoverCalendar>>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -243,29 +143,13 @@ pub struct ModelLumaCategoryEntry {
     pub api_id: Option<String>,
     #[serde(rename = "category", default, skip_serializing_if = "Option::is_none")]
     pub category: Option<ModelLumaCategory>,
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "created_at", default, skip_serializing_if = "Option::is_none")]
     pub created_at: Option<String>,
-    #[serde(
-        rename = "event_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "event_count", default, skip_serializing_if = "Option::is_none")]
     pub event_count: Option<i64>,
-    #[serde(
-        rename = "num_upcoming_events",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "num_upcoming_events", default, skip_serializing_if = "Option::is_none")]
     pub num_upcoming_events: Option<i64>,
-    #[serde(
-        rename = "subscriber_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "subscriber_count", default, skip_serializing_if = "Option::is_none")]
     pub subscriber_count: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -289,35 +173,15 @@ pub struct ModelLumaDiscoverCalendar {
     pub calendar: Option<ModelLumaPublicCalendar>,
     #[serde(rename = "end_date", default, skip_serializing_if = "Option::is_none")]
     pub end_date: Option<String>,
-    #[serde(
-        rename = "event_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "event_count", default, skip_serializing_if = "Option::is_none")]
     pub event_count: Option<i64>,
-    #[serde(
-        rename = "follower_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "follower_count", default, skip_serializing_if = "Option::is_none")]
     pub follower_count: Option<i64>,
-    #[serde(
-        rename = "start_date",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "start_date", default, skip_serializing_if = "Option::is_none")]
     pub start_date: Option<String>,
-    #[serde(
-        rename = "subscriber_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "subscriber_count", default, skip_serializing_if = "Option::is_none")]
     pub subscriber_count: Option<i64>,
-    #[serde(
-        rename = "upcoming_event_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "upcoming_event_count", default, skip_serializing_if = "Option::is_none")]
     pub upcoming_event_count: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -329,29 +193,13 @@ pub struct ModelLumaDiscoverCategory {
     pub api_id: Option<String>,
     #[serde(rename = "category", default, skip_serializing_if = "Option::is_none")]
     pub category: Option<ModelLumaCategory>,
-    #[serde(
-        rename = "created_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "created_at", default, skip_serializing_if = "Option::is_none")]
     pub created_at: Option<String>,
-    #[serde(
-        rename = "event_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "event_count", default, skip_serializing_if = "Option::is_none")]
     pub event_count: Option<i64>,
-    #[serde(
-        rename = "num_upcoming_events",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "num_upcoming_events", default, skip_serializing_if = "Option::is_none")]
     pub num_upcoming_events: Option<i64>,
-    #[serde(
-        rename = "subscriber_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "subscriber_count", default, skip_serializing_if = "Option::is_none")]
     pub subscriber_count: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -361,25 +209,13 @@ pub struct ModelLumaDiscoverCategory {
 pub struct ModelLumaDiscoverFeaturedPlace {
     #[serde(rename = "calendars", default, skip_serializing_if = "Option::is_none")]
     pub calendars: Option<Vec<ModelLumaDiscoverCalendar>>,
-    #[serde(
-        rename = "distance_km",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "distance_km", default, skip_serializing_if = "Option::is_none")]
     pub distance_km: Option<f64>,
-    #[serde(
-        rename = "event_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "event_count", default, skip_serializing_if = "Option::is_none")]
     pub event_count: Option<i64>,
     #[serde(rename = "events", default, skip_serializing_if = "Option::is_none")]
     pub events: Option<Vec<ModelLumaEventEntry>>,
-    #[serde(
-        rename = "num_events",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "num_events", default, skip_serializing_if = "Option::is_none")]
     pub num_events: Option<i64>,
     #[serde(rename = "place", default, skip_serializing_if = "Option::is_none")]
     pub place: Option<ModelLumaPlace>,
@@ -391,17 +227,9 @@ pub struct ModelLumaDiscoverFeaturedPlace {
 pub struct ModelLumaDiscoverResponse {
     #[serde(rename = "calendars", default, skip_serializing_if = "Option::is_none")]
     pub calendars: Option<Vec<ModelLumaDiscoverCalendar>>,
-    #[serde(
-        rename = "categories",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "categories", default, skip_serializing_if = "Option::is_none")]
     pub categories: Option<Vec<ModelLumaDiscoverCategory>>,
-    #[serde(
-        rename = "featured_place",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "featured_place", default, skip_serializing_if = "Option::is_none")]
     pub featured_place: Option<ModelLumaDiscoverFeaturedPlace>,
     #[serde(rename = "places", default, skip_serializing_if = "Option::is_none")]
     pub places: Option<Vec<ModelLumaPlaceEntry>>,
@@ -411,109 +239,45 @@ pub struct ModelLumaDiscoverResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelLumaEventDetailResponse {
-    #[serde(
-        rename = "accepts_usdc_for_usd",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "accepts_usdc_for_usd", default, skip_serializing_if = "Option::is_none")]
     pub accepts_usdc_for_usd: Option<bool>,
     #[serde(rename = "api_id", default, skip_serializing_if = "Option::is_none")]
     pub api_id: Option<String>,
     #[serde(rename = "calendar", default, skip_serializing_if = "Option::is_none")]
     pub calendar: Option<ModelLumaPublicCalendar>,
-    #[serde(
-        rename = "can_register_for_multiple_tickets",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "can_register_for_multiple_tickets", default, skip_serializing_if = "Option::is_none")]
     pub can_register_for_multiple_tickets: Option<bool>,
-    #[serde(
-        rename = "categories",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "categories", default, skip_serializing_if = "Option::is_none")]
     pub categories: Option<Vec<ModelLumaCategory>>,
-    #[serde(
-        rename = "collaborating_calendars",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "collaborating_calendars", default, skip_serializing_if = "Option::is_none")]
     pub collaborating_calendars: Option<Vec<ModelLumaPublicCalendar>>,
-    #[serde(
-        rename = "contact_host_via_chat",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "contact_host_via_chat", default, skip_serializing_if = "Option::is_none")]
     pub contact_host_via_chat: Option<bool>,
-    #[serde(
-        rename = "cover_image",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "cover_image", default, skip_serializing_if = "Option::is_none")]
     pub cover_image: Option<serde_json::Value>,
-    #[serde(
-        rename = "cover_video",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "cover_video", default, skip_serializing_if = "Option::is_none")]
     pub cover_video: Option<serde_json::Value>,
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    #[serde(
-        rename = "eth_address_requirement",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "eth_address_requirement", default, skip_serializing_if = "Option::is_none")]
     pub eth_address_requirement: Option<String>,
     #[serde(rename = "event", default, skip_serializing_if = "Option::is_none")]
     pub event: Option<ModelLumaPublicEvent>,
     #[serde(rename = "faqs", default, skip_serializing_if = "Option::is_none")]
     pub faqs: Option<serde_json::Value>,
-    #[serde(
-        rename = "featured_city",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "featured_city", default, skip_serializing_if = "Option::is_none")]
     pub featured_city: Option<ModelLumaFeaturedCity>,
-    #[serde(
-        rename = "featured_guests",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "featured_guests", default, skip_serializing_if = "Option::is_none")]
     pub featured_guests: Option<Vec<ModelLumaPublicHost>>,
-    #[serde(
-        rename = "featured_infos",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "featured_infos", default, skip_serializing_if = "Option::is_none")]
     pub featured_infos: Option<serde_json::Value>,
-    #[serde(
-        rename = "font_title",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "font_title", default, skip_serializing_if = "Option::is_none")]
     pub font_title: Option<String>,
-    #[serde(
-        rename = "guest_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "guest_count", default, skip_serializing_if = "Option::is_none")]
     pub guest_count: Option<i64>,
-    #[serde(
-        rename = "has_available_ticket_types",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "has_available_ticket_types", default, skip_serializing_if = "Option::is_none")]
     pub has_available_ticket_types: Option<bool>,
-    #[serde(
-        rename = "has_multiple_ticket_types",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "has_multiple_ticket_types", default, skip_serializing_if = "Option::is_none")]
     pub has_multiple_ticket_types: Option<bool>,
     #[serde(rename = "hosts", default, skip_serializing_if = "Option::is_none")]
     pub hosts: Option<Vec<ModelLumaPublicHost>>,
@@ -521,117 +285,45 @@ pub struct ModelLumaEventDetailResponse {
     pub locale: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(
-        rename = "name_requirement",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "name_requirement", default, skip_serializing_if = "Option::is_none")]
     pub name_requirement: Option<String>,
-    #[serde(
-        rename = "payment_methods",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "payment_methods", default, skip_serializing_if = "Option::is_none")]
     pub payment_methods: Option<serde_json::Value>,
-    #[serde(
-        rename = "phone_number_requirement",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "phone_number_requirement", default, skip_serializing_if = "Option::is_none")]
     pub phone_number_requirement: Option<String>,
-    #[serde(
-        rename = "refund_policy",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "refund_policy", default, skip_serializing_if = "Option::is_none")]
     pub refund_policy: Option<String>,
-    #[serde(
-        rename = "registration_availability",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "registration_availability", default, skip_serializing_if = "Option::is_none")]
     pub registration_availability: Option<String>,
-    #[serde(
-        rename = "registration_questions",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "registration_questions", default, skip_serializing_if = "Option::is_none")]
     pub registration_questions: Option<serde_json::Value>,
     #[serde(rename = "sessions", default, skip_serializing_if = "Option::is_none")]
     pub sessions: Option<serde_json::Value>,
-    #[serde(
-        rename = "show_unlock_code_option",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "show_unlock_code_option", default, skip_serializing_if = "Option::is_none")]
     pub show_unlock_code_option: Option<bool>,
-    #[serde(
-        rename = "social_image",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "social_image", default, skip_serializing_if = "Option::is_none")]
     pub social_image: Option<serde_json::Value>,
-    #[serde(
-        rename = "social_video",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "social_video", default, skip_serializing_if = "Option::is_none")]
     pub social_video: Option<serde_json::Value>,
-    #[serde(
-        rename = "solana_address_requirement",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "solana_address_requirement", default, skip_serializing_if = "Option::is_none")]
     pub solana_address_requirement: Option<String>,
     #[serde(rename = "sold_out", default, skip_serializing_if = "Option::is_none")]
     pub sold_out: Option<bool>,
-    #[serde(
-        rename = "theme_meta",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "theme_meta", default, skip_serializing_if = "Option::is_none")]
     pub theme_meta: Option<serde_json::Value>,
-    #[serde(
-        rename = "ticket_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "ticket_count", default, skip_serializing_if = "Option::is_none")]
     pub ticket_count: Option<i64>,
-    #[serde(
-        rename = "ticket_info",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "ticket_info", default, skip_serializing_if = "Option::is_none")]
     pub ticket_info: Option<ModelLumaTicketInfo>,
-    #[serde(
-        rename = "ticket_times",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "ticket_times", default, skip_serializing_if = "Option::is_none")]
     pub ticket_times: Option<serde_json::Value>,
-    #[serde(
-        rename = "ticket_transfer_enabled",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "ticket_transfer_enabled", default, skip_serializing_if = "Option::is_none")]
     pub ticket_transfer_enabled: Option<bool>,
-    #[serde(
-        rename = "ticket_types",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "ticket_types", default, skip_serializing_if = "Option::is_none")]
     pub ticket_types: Option<Vec<ModelLumaTicketType>>,
-    #[serde(
-        rename = "tint_color",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "tint_color", default, skip_serializing_if = "Option::is_none")]
     pub tint_color: Option<String>,
-    #[serde(
-        rename = "waitlist_active",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "waitlist_active", default, skip_serializing_if = "Option::is_none")]
     pub waitlist_active: Option<bool>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -643,71 +335,35 @@ pub struct ModelLumaEventEntry {
     pub api_id: Option<String>,
     #[serde(rename = "calendar", default, skip_serializing_if = "Option::is_none")]
     pub calendar: Option<ModelLumaPublicCalendar>,
-    #[serde(
-        rename = "cover_image",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "cover_image", default, skip_serializing_if = "Option::is_none")]
     pub cover_image: Option<serde_json::Value>,
     #[serde(rename = "event", default, skip_serializing_if = "Option::is_none")]
     pub event: Option<ModelLumaPublicEvent>,
-    #[serde(
-        rename = "featured_city",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "featured_city", default, skip_serializing_if = "Option::is_none")]
     pub featured_city: Option<ModelLumaFeaturedCity>,
-    #[serde(
-        rename = "featured_guests",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "featured_guests", default, skip_serializing_if = "Option::is_none")]
     pub featured_guests: Option<Vec<ModelLumaPublicHost>>,
-    #[serde(
-        rename = "guest_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "guest_count", default, skip_serializing_if = "Option::is_none")]
     pub guest_count: Option<i64>,
     #[serde(rename = "hosts", default, skip_serializing_if = "Option::is_none")]
     pub hosts: Option<Vec<ModelLumaPublicHost>>,
     #[serde(rename = "platform", default, skip_serializing_if = "Option::is_none")]
     pub platform: Option<String>,
-    #[serde(
-        rename = "registration_availability",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "registration_availability", default, skip_serializing_if = "Option::is_none")]
     pub registration_availability: Option<String>,
     #[serde(rename = "start_at", default, skip_serializing_if = "Option::is_none")]
     pub start_at: Option<String>,
     #[serde(rename = "status", default, skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
-    #[serde(
-        rename = "submitted_by_user_api_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "submitted_by_user_api_id", default, skip_serializing_if = "Option::is_none")]
     pub submitted_by_user_api_id: Option<String>,
     #[serde(rename = "tags", default, skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<ModelLumaCalendarTag>>,
-    #[serde(
-        rename = "ticket_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "ticket_count", default, skip_serializing_if = "Option::is_none")]
     pub ticket_count: Option<i64>,
-    #[serde(
-        rename = "ticket_info",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "ticket_info", default, skip_serializing_if = "Option::is_none")]
     pub ticket_info: Option<ModelLumaTicketInfo>,
-    #[serde(
-        rename = "waitlist_active",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "waitlist_active", default, skip_serializing_if = "Option::is_none")]
     pub waitlist_active: Option<bool>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -729,61 +385,25 @@ pub struct ModelLumaFeaturedCity {
 pub struct ModelLumaPlace {
     #[serde(rename = "api_id", default, skip_serializing_if = "Option::is_none")]
     pub api_id: Option<String>,
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    #[serde(
-        rename = "event_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "event_count", default, skip_serializing_if = "Option::is_none")]
     pub event_count: Option<i64>,
-    #[serde(
-        rename = "featured_event_api_ids",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "featured_event_api_ids", default, skip_serializing_if = "Option::is_none")]
     pub featured_event_api_ids: Option<Vec<String>>,
-    #[serde(
-        rename = "geo_continent",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "geo_continent", default, skip_serializing_if = "Option::is_none")]
     pub geo_continent: Option<String>,
-    #[serde(
-        rename = "geo_continent_name",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "geo_continent_name", default, skip_serializing_if = "Option::is_none")]
     pub geo_continent_name: Option<String>,
-    #[serde(
-        rename = "hero_image_desktop_url",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "hero_image_desktop_url", default, skip_serializing_if = "Option::is_none")]
     pub hero_image_desktop_url: Option<String>,
-    #[serde(
-        rename = "hero_image_mobile_url",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "hero_image_mobile_url", default, skip_serializing_if = "Option::is_none")]
     pub hero_image_mobile_url: Option<String>,
-    #[serde(
-        rename = "hero_image_square_url",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "hero_image_square_url", default, skip_serializing_if = "Option::is_none")]
     pub hero_image_square_url: Option<String>,
     #[serde(rename = "icon_url", default, skip_serializing_if = "Option::is_none")]
     pub icon_url: Option<String>,
-    #[serde(
-        rename = "is_launched",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "is_launched", default, skip_serializing_if = "Option::is_none")]
     pub is_launched: Option<bool>,
     #[serde(rename = "latitude", default, skip_serializing_if = "Option::is_none")]
     pub latitude: Option<f64>,
@@ -793,27 +413,15 @@ pub struct ModelLumaPlace {
     pub longitude: Option<f64>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(
-        rename = "publication_name",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "publication_name", default, skip_serializing_if = "Option::is_none")]
     pub publication_name: Option<String>,
     #[serde(rename = "slug", default, skip_serializing_if = "Option::is_none")]
     pub slug: Option<String>,
-    #[serde(
-        rename = "social_image_url",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "social_image_url", default, skip_serializing_if = "Option::is_none")]
     pub social_image_url: Option<String>,
     #[serde(rename = "timezone", default, skip_serializing_if = "Option::is_none")]
     pub timezone: Option<String>,
-    #[serde(
-        rename = "tint_color",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "tint_color", default, skip_serializing_if = "Option::is_none")]
     pub tint_color: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -829,23 +437,11 @@ pub struct ModelLumaPlaceCalendarsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelLumaPlaceEntry {
-    #[serde(
-        rename = "distance_km",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "distance_km", default, skip_serializing_if = "Option::is_none")]
     pub distance_km: Option<f64>,
-    #[serde(
-        rename = "event_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "event_count", default, skip_serializing_if = "Option::is_none")]
     pub event_count: Option<i64>,
-    #[serde(
-        rename = "num_events",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "num_events", default, skip_serializing_if = "Option::is_none")]
     pub num_events: Option<i64>,
     #[serde(rename = "place", default, skip_serializing_if = "Option::is_none")]
     pub place: Option<ModelLumaPlace>,
@@ -859,11 +455,7 @@ pub struct ModelLumaPlaceEventsResponse {
     pub entries: Option<Vec<ModelLumaEventEntry>>,
     #[serde(rename = "has_more", default, skip_serializing_if = "Option::is_none")]
     pub has_more: Option<bool>,
-    #[serde(
-        rename = "next_cursor",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "next_cursor", default, skip_serializing_if = "Option::is_none")]
     pub next_cursor: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -879,11 +471,7 @@ pub struct ModelLumaPlaceResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelLumaPlacesResponse {
-    #[serde(
-        rename = "ordered_by",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "ordered_by", default, skip_serializing_if = "Option::is_none")]
     pub ordered_by: Option<String>,
     #[serde(rename = "places", default, skip_serializing_if = "Option::is_none")]
     pub places: Option<Vec<ModelLumaPlaceEntry>>,
@@ -897,57 +485,25 @@ pub struct ModelLumaPlacesResponse {
 pub struct ModelLumaPublicCalendar {
     #[serde(rename = "api_id", default, skip_serializing_if = "Option::is_none")]
     pub api_id: Option<String>,
-    #[serde(
-        rename = "avatar_url",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "avatar_url", default, skip_serializing_if = "Option::is_none")]
     pub avatar_url: Option<String>,
-    #[serde(
-        rename = "cover_image_url",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "cover_image_url", default, skip_serializing_if = "Option::is_none")]
     pub cover_image_url: Option<String>,
-    #[serde(
-        rename = "description_short",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "description_short", default, skip_serializing_if = "Option::is_none")]
     pub description_short: Option<String>,
     #[serde(rename = "end_date", default, skip_serializing_if = "Option::is_none")]
     pub end_date: Option<String>,
-    #[serde(
-        rename = "event_submission_restriction",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "event_submission_restriction", default, skip_serializing_if = "Option::is_none")]
     pub event_submission_restriction: Option<String>,
-    #[serde(
-        rename = "instagram_handle",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "instagram_handle", default, skip_serializing_if = "Option::is_none")]
     pub instagram_handle: Option<String>,
-    #[serde(
-        rename = "is_verified",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "is_verified", default, skip_serializing_if = "Option::is_none")]
     pub is_verified: Option<bool>,
     #[serde(rename = "latitude", default, skip_serializing_if = "Option::is_none")]
     pub latitude: Option<f64>,
-    #[serde(
-        rename = "launch_status",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "launch_status", default, skip_serializing_if = "Option::is_none")]
     pub launch_status: Option<String>,
-    #[serde(
-        rename = "linkedin_handle",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "linkedin_handle", default, skip_serializing_if = "Option::is_none")]
     pub linkedin_handle: Option<String>,
     #[serde(rename = "location", default, skip_serializing_if = "Option::is_none")]
     pub location: Option<ModelLumaCalendarLocation>,
@@ -955,53 +511,25 @@ pub struct ModelLumaPublicCalendar {
     pub longitude: Option<f64>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(
-        rename = "refund_policy",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "refund_policy", default, skip_serializing_if = "Option::is_none")]
     pub refund_policy: Option<String>,
     #[serde(rename = "slug", default, skip_serializing_if = "Option::is_none")]
     pub slug: Option<String>,
-    #[serde(
-        rename = "social_image_url",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "social_image_url", default, skip_serializing_if = "Option::is_none")]
     pub social_image_url: Option<String>,
-    #[serde(
-        rename = "start_date",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "start_date", default, skip_serializing_if = "Option::is_none")]
     pub start_date: Option<String>,
-    #[serde(
-        rename = "tiktok_handle",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "tiktok_handle", default, skip_serializing_if = "Option::is_none")]
     pub tiktok_handle: Option<String>,
     #[serde(rename = "timezone", default, skip_serializing_if = "Option::is_none")]
     pub timezone: Option<String>,
-    #[serde(
-        rename = "tint_color",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "tint_color", default, skip_serializing_if = "Option::is_none")]
     pub tint_color: Option<String>,
-    #[serde(
-        rename = "twitter_handle",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "twitter_handle", default, skip_serializing_if = "Option::is_none")]
     pub twitter_handle: Option<String>,
     #[serde(rename = "website", default, skip_serializing_if = "Option::is_none")]
     pub website: Option<String>,
-    #[serde(
-        rename = "youtube_handle",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "youtube_handle", default, skip_serializing_if = "Option::is_none")]
     pub youtube_handle: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1011,73 +539,33 @@ pub struct ModelLumaPublicCalendar {
 pub struct ModelLumaPublicEvent {
     #[serde(rename = "api_id", default, skip_serializing_if = "Option::is_none")]
     pub api_id: Option<String>,
-    #[serde(
-        rename = "calendar_api_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "calendar_api_id", default, skip_serializing_if = "Option::is_none")]
     pub calendar_api_id: Option<String>,
-    #[serde(
-        rename = "coordinate",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "coordinate", default, skip_serializing_if = "Option::is_none")]
     pub coordinate: Option<ModelLumaCoordinate>,
     #[serde(rename = "cover_url", default, skip_serializing_if = "Option::is_none")]
     pub cover_url: Option<String>,
     #[serde(rename = "end_at", default, skip_serializing_if = "Option::is_none")]
     pub end_at: Option<String>,
-    #[serde(
-        rename = "event_type",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "event_type", default, skip_serializing_if = "Option::is_none")]
     pub event_type: Option<String>,
-    #[serde(
-        rename = "geo_address_info",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "geo_address_info", default, skip_serializing_if = "Option::is_none")]
     pub geo_address_info: Option<ModelLumaPublicLocation>,
-    #[serde(
-        rename = "geo_address_visibility",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "geo_address_visibility", default, skip_serializing_if = "Option::is_none")]
     pub geo_address_visibility: Option<String>,
     #[serde(rename = "hide_rsvp", default, skip_serializing_if = "Option::is_none")]
     pub hide_rsvp: Option<bool>,
-    #[serde(
-        rename = "location_type",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "location_type", default, skip_serializing_if = "Option::is_none")]
     pub location_type: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(
-        rename = "one_to_one",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "one_to_one", default, skip_serializing_if = "Option::is_none")]
     pub one_to_one: Option<bool>,
-    #[serde(
-        rename = "recurrence_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "recurrence_id", default, skip_serializing_if = "Option::is_none")]
     pub recurrence_id: Option<String>,
-    #[serde(
-        rename = "show_guest_list",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "show_guest_list", default, skip_serializing_if = "Option::is_none")]
     pub show_guest_list: Option<bool>,
-    #[serde(
-        rename = "social_image_url",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "social_image_url", default, skip_serializing_if = "Option::is_none")]
     pub social_image_url: Option<String>,
     #[serde(rename = "start_at", default, skip_serializing_if = "Option::is_none")]
     pub start_at: Option<String>,
@@ -1085,29 +573,13 @@ pub struct ModelLumaPublicEvent {
     pub timezone: Option<String>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
-    #[serde(
-        rename = "user_api_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "user_api_id", default, skip_serializing_if = "Option::is_none")]
     pub user_api_id: Option<String>,
-    #[serde(
-        rename = "visibility",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "visibility", default, skip_serializing_if = "Option::is_none")]
     pub visibility: Option<String>,
-    #[serde(
-        rename = "waitlist_enabled",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "waitlist_enabled", default, skip_serializing_if = "Option::is_none")]
     pub waitlist_enabled: Option<bool>,
-    #[serde(
-        rename = "waitlist_status",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "waitlist_status", default, skip_serializing_if = "Option::is_none")]
     pub waitlist_status: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1117,65 +589,33 @@ pub struct ModelLumaPublicEvent {
 pub struct ModelLumaPublicHost {
     #[serde(rename = "api_id", default, skip_serializing_if = "Option::is_none")]
     pub api_id: Option<String>,
-    #[serde(
-        rename = "avatar_url",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "avatar_url", default, skip_serializing_if = "Option::is_none")]
     pub avatar_url: Option<String>,
     #[serde(rename = "bio_short", default, skip_serializing_if = "Option::is_none")]
     pub bio_short: Option<String>,
-    #[serde(
-        rename = "first_name",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "first_name", default, skip_serializing_if = "Option::is_none")]
     pub first_name: Option<String>,
-    #[serde(
-        rename = "instagram_handle",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "instagram_handle", default, skip_serializing_if = "Option::is_none")]
     pub instagram_handle: Option<String>,
-    #[serde(
-        rename = "is_verified",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "is_verified", default, skip_serializing_if = "Option::is_none")]
     pub is_verified: Option<bool>,
     #[serde(rename = "last_name", default, skip_serializing_if = "Option::is_none")]
     pub last_name: Option<String>,
-    #[serde(
-        rename = "linkedin_handle",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "linkedin_handle", default, skip_serializing_if = "Option::is_none")]
     pub linkedin_handle: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(
-        rename = "tiktok_handle",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "tiktok_handle", default, skip_serializing_if = "Option::is_none")]
     pub tiktok_handle: Option<String>,
     #[serde(rename = "timezone", default, skip_serializing_if = "Option::is_none")]
     pub timezone: Option<String>,
-    #[serde(
-        rename = "twitter_handle",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "twitter_handle", default, skip_serializing_if = "Option::is_none")]
     pub twitter_handle: Option<String>,
     #[serde(rename = "username", default, skip_serializing_if = "Option::is_none")]
     pub username: Option<String>,
     #[serde(rename = "website", default, skip_serializing_if = "Option::is_none")]
     pub website: Option<String>,
-    #[serde(
-        rename = "youtube_handle",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "youtube_handle", default, skip_serializing_if = "Option::is_none")]
     pub youtube_handle: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1185,71 +625,35 @@ pub struct ModelLumaPublicHost {
 pub struct ModelLumaPublicLocation {
     #[serde(rename = "address", default, skip_serializing_if = "Option::is_none")]
     pub address: Option<String>,
-    #[serde(
-        rename = "apple_maps_place_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "apple_maps_place_id", default, skip_serializing_if = "Option::is_none")]
     pub apple_maps_place_id: Option<String>,
     #[serde(rename = "city", default, skip_serializing_if = "Option::is_none")]
     pub city: Option<String>,
-    #[serde(
-        rename = "city_state",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "city_state", default, skip_serializing_if = "Option::is_none")]
     pub city_state: Option<String>,
     #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
-    #[serde(
-        rename = "country_code",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "country_code", default, skip_serializing_if = "Option::is_none")]
     pub country_code: Option<String>,
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    #[serde(
-        rename = "full_address",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "full_address", default, skip_serializing_if = "Option::is_none")]
     pub full_address: Option<String>,
     #[serde(rename = "localized", default, skip_serializing_if = "Option::is_none")]
     pub localized: Option<serde_json::Value>,
     #[serde(rename = "mode", default, skip_serializing_if = "Option::is_none")]
     pub mode: Option<String>,
-    #[serde(
-        rename = "place_coordinate",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "place_coordinate", default, skip_serializing_if = "Option::is_none")]
     pub place_coordinate: Option<ModelLumaCoordinate>,
     #[serde(rename = "place_id", default, skip_serializing_if = "Option::is_none")]
     pub place_id: Option<String>,
     #[serde(rename = "region", default, skip_serializing_if = "Option::is_none")]
     pub region: Option<String>,
-    #[serde(
-        rename = "region_short",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "region_short", default, skip_serializing_if = "Option::is_none")]
     pub region_short: Option<String>,
-    #[serde(
-        rename = "short_address",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "short_address", default, skip_serializing_if = "Option::is_none")]
     pub short_address: Option<String>,
-    #[serde(
-        rename = "sublocality",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "sublocality", default, skip_serializing_if = "Option::is_none")]
     pub sublocality: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
@@ -1261,33 +665,17 @@ pub struct ModelLumaPublicLocation {
 pub struct ModelLumaTicketInfo {
     #[serde(rename = "is_free", default, skip_serializing_if = "Option::is_none")]
     pub is_free: Option<bool>,
-    #[serde(
-        rename = "is_near_capacity",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "is_near_capacity", default, skip_serializing_if = "Option::is_none")]
     pub is_near_capacity: Option<bool>,
-    #[serde(
-        rename = "is_sold_out",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "is_sold_out", default, skip_serializing_if = "Option::is_none")]
     pub is_sold_out: Option<bool>,
     #[serde(rename = "max_price", default, skip_serializing_if = "Option::is_none")]
     pub max_price: Option<ModelLumaTicketPrice>,
     #[serde(rename = "price", default, skip_serializing_if = "Option::is_none")]
     pub price: Option<ModelLumaTicketPrice>,
-    #[serde(
-        rename = "require_approval",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "require_approval", default, skip_serializing_if = "Option::is_none")]
     pub require_approval: Option<bool>,
-    #[serde(
-        rename = "spots_remaining",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "spots_remaining", default, skip_serializing_if = "Option::is_none")]
     pub spots_remaining: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1299,11 +687,7 @@ pub struct ModelLumaTicketPrice {
     pub cents: Option<i64>,
     #[serde(rename = "currency", default, skip_serializing_if = "Option::is_none")]
     pub currency: Option<String>,
-    #[serde(
-        rename = "is_flexible",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "is_flexible", default, skip_serializing_if = "Option::is_none")]
     pub is_flexible: Option<bool>,
     #[serde(rename = "min_cents", default, skip_serializing_if = "Option::is_none")]
     pub min_cents: Option<i64>,
@@ -1319,117 +703,53 @@ pub struct ModelLumaTicketType {
     pub cents: Option<i64>,
     #[serde(rename = "currency", default, skip_serializing_if = "Option::is_none")]
     pub currency: Option<String>,
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     #[serde(rename = "end_at", default, skip_serializing_if = "Option::is_none")]
     pub end_at: Option<String>,
-    #[serde(
-        rename = "ethereum_token_requirements",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "ethereum_token_requirements", default, skip_serializing_if = "Option::is_none")]
     pub ethereum_token_requirements: Option<serde_json::Value>,
-    #[serde(
-        rename = "event_api_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "event_api_id", default, skip_serializing_if = "Option::is_none")]
     pub event_api_id: Option<String>,
-    #[serde(
-        rename = "is_disabled",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "is_disabled", default, skip_serializing_if = "Option::is_none")]
     pub is_disabled: Option<bool>,
-    #[serde(
-        rename = "is_flexible",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "is_flexible", default, skip_serializing_if = "Option::is_none")]
     pub is_flexible: Option<bool>,
     #[serde(rename = "is_hidden", default, skip_serializing_if = "Option::is_none")]
     pub is_hidden: Option<bool>,
-    #[serde(
-        rename = "max_capacity",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "max_capacity", default, skip_serializing_if = "Option::is_none")]
     pub max_capacity: Option<i64>,
-    #[serde(
-        rename = "max_per_guest",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "max_per_guest", default, skip_serializing_if = "Option::is_none")]
     pub max_per_guest: Option<i64>,
-    #[serde(
-        rename = "membership_restriction",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "membership_restriction", default, skip_serializing_if = "Option::is_none")]
     pub membership_restriction: Option<serde_json::Value>,
     #[serde(rename = "min_cents", default, skip_serializing_if = "Option::is_none")]
     pub min_cents: Option<i64>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(
-        rename = "num_guests",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "num_guests", default, skip_serializing_if = "Option::is_none")]
     pub num_guests: Option<i64>,
-    #[serde(
-        rename = "num_tickets_registered",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "num_tickets_registered", default, skip_serializing_if = "Option::is_none")]
     pub num_tickets_registered: Option<i64>,
     #[serde(rename = "position", default, skip_serializing_if = "Option::is_none")]
     pub position: Option<String>,
-    #[serde(
-        rename = "require_approval",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "require_approval", default, skip_serializing_if = "Option::is_none")]
     pub require_approval: Option<bool>,
-    #[serde(
-        rename = "spots_remaining",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "spots_remaining", default, skip_serializing_if = "Option::is_none")]
     pub spots_remaining: Option<i64>,
     #[serde(rename = "start_at", default, skip_serializing_if = "Option::is_none")]
     pub start_at: Option<String>,
-    #[serde(
-        rename = "time_window_name_format",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "time_window_name_format", default, skip_serializing_if = "Option::is_none")]
     pub time_window_name_format: Option<String>,
     #[serde(rename = "timezone", default, skip_serializing_if = "Option::is_none")]
     pub timezone: Option<String>,
-    #[serde(
-        rename = "tint_color",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "tint_color", default, skip_serializing_if = "Option::is_none")]
     pub tint_color: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
-    #[serde(
-        rename = "valid_end_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "valid_end_at", default, skip_serializing_if = "Option::is_none")]
     pub valid_end_at: Option<String>,
-    #[serde(
-        rename = "valid_start_at",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "valid_start_at", default, skip_serializing_if = "Option::is_none")]
     pub valid_start_at: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1441,19 +761,11 @@ pub struct ModelLumaUserEventsResponse {
     pub entries: Option<Vec<ModelLumaEventEntry>>,
     #[serde(rename = "has_more", default, skip_serializing_if = "Option::is_none")]
     pub has_more: Option<bool>,
-    #[serde(
-        rename = "next_cursor",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "next_cursor", default, skip_serializing_if = "Option::is_none")]
     pub next_cursor: Option<String>,
     #[serde(rename = "period", default, skip_serializing_if = "Option::is_none")]
     pub period: Option<String>,
-    #[serde(
-        rename = "user_api_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "user_api_id", default, skip_serializing_if = "Option::is_none")]
     pub user_api_id: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1461,31 +773,15 @@ pub struct ModelLumaUserEventsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelLumaUserResponse {
-    #[serde(
-        rename = "block_robots",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "block_robots", default, skip_serializing_if = "Option::is_none")]
     pub block_robots: Option<bool>,
-    #[serde(
-        rename = "event_attended_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "event_attended_count", default, skip_serializing_if = "Option::is_none")]
     pub event_attended_count: Option<i64>,
-    #[serde(
-        rename = "event_hosted_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "event_hosted_count", default, skip_serializing_if = "Option::is_none")]
     pub event_hosted_count: Option<i64>,
     #[serde(rename = "joined_at", default, skip_serializing_if = "Option::is_none")]
     pub joined_at: Option<String>,
-    #[serde(
-        rename = "profile_url",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "profile_url", default, skip_serializing_if = "Option::is_none")]
     pub profile_url: Option<String>,
     #[serde(rename = "user", default, skip_serializing_if = "Option::is_none")]
     pub user: Option<ModelLumaPublicHost>,
