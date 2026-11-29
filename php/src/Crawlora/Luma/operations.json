@@ -1,0 +1,735 @@
+{
+  "platform": "luma",
+  "operationCount": 13,
+  "operationIds": [
+    "luma-calendar",
+    "luma-calendar-events",
+    "luma-categories",
+    "luma-category",
+    "luma-category-events",
+    "luma-discover",
+    "luma-event",
+    "luma-place",
+    "luma-place-calendars",
+    "luma-place-events",
+    "luma-places",
+    "luma-user",
+    "luma-user-events"
+  ],
+  "methods": {
+    "calendar": "luma-calendar",
+    "calendar_events": "luma-calendar-events",
+    "categories": "luma-categories",
+    "category": "luma-category",
+    "category_events": "luma-category-events",
+    "discover": "luma-discover",
+    "event": "luma-event",
+    "place": "luma-place",
+    "place_calendars": "luma-place-calendars",
+    "place_events": "luma-place-events",
+    "places": "luma-places",
+    "user": "luma-user",
+    "user_events": "luma-user-events"
+  },
+  "operations": {
+    "luma-calendar": {
+      "id": "luma-calendar",
+      "method": "GET",
+      "path": "/luma/calendar",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Public Luma calendar slug, such as philosophy",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "philosophy"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "luma-calendar-events": {
+      "id": "luma-calendar-events",
+      "method": "GET",
+      "path": "/luma/calendar-events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "calendar_api_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "period",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "future",
+            "past",
+            "specific"
+          ]
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "before",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "pagination_limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "pagination_cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Calendar API id from luma-place-calendars",
+          "in": "query",
+          "name": "calendar_api_id",
+          "required": true,
+          "type": "string",
+          "x-example": "cal-dGP82mVkrg1FRmr"
+        },
+        {
+          "default": "future",
+          "description": "Calendar event period",
+          "enum": [
+            "future",
+            "past",
+            "specific"
+          ],
+          "in": "query",
+          "name": "period",
+          "type": "string"
+        },
+        {
+          "description": "RFC3339 start time; required for period=specific",
+          "format": "date-time",
+          "in": "query",
+          "name": "after",
+          "type": "string"
+        },
+        {
+          "description": "RFC3339 end time; required for period=specific",
+          "format": "date-time",
+          "in": "query",
+          "name": "before",
+          "type": "string"
+        },
+        {
+          "default": 20,
+          "description": "Page size; 0 returns all entries in the selected period",
+          "in": "query",
+          "minimum": 0,
+          "name": "pagination_limit",
+          "type": "integer"
+        },
+        {
+          "description": "Opaque cursor returned by Luma",
+          "in": "query",
+          "name": "pagination_cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "luma-categories": {
+      "id": "luma-categories",
+      "method": "GET",
+      "path": "/luma/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "luma-category": {
+      "id": "luma-category",
+      "method": "GET",
+      "path": "/luma/category",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "family",
+            "books",
+            "games",
+            "tech",
+            "food",
+            "ai",
+            "running",
+            "arts",
+            "climate",
+            "fitness",
+            "wellness",
+            "crypto"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Luma category slug",
+          "enum": [
+            "family",
+            "books",
+            "games",
+            "tech",
+            "food",
+            "ai",
+            "running",
+            "arts",
+            "climate",
+            "fitness",
+            "wellness",
+            "crypto"
+          ],
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "tech"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "luma-category-events": {
+      "id": "luma-category-events",
+      "method": "GET",
+      "path": "/luma/category-events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "family",
+            "books",
+            "games",
+            "tech",
+            "food",
+            "ai",
+            "running",
+            "arts",
+            "climate",
+            "fitness",
+            "wellness",
+            "crypto"
+          ]
+        },
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "pagination_limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "pagination_cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "latitude",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "longitude",
+          "in": "query",
+          "type": "number"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Luma category slug",
+          "enum": [
+            "family",
+            "books",
+            "games",
+            "tech",
+            "food",
+            "ai",
+            "running",
+            "arts",
+            "climate",
+            "fitness",
+            "wellness",
+            "crypto"
+          ],
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "tech"
+        },
+        {
+          "description": "Luma event search text",
+          "in": "query",
+          "name": "query",
+          "type": "string"
+        },
+        {
+          "default": 25,
+          "description": "Page size; Luma returns at most 50 entries",
+          "in": "query",
+          "minimum": 0,
+          "name": "pagination_limit",
+          "type": "integer"
+        },
+        {
+          "description": "Opaque cursor returned by Luma",
+          "in": "query",
+          "name": "pagination_cursor",
+          "type": "string"
+        },
+        {
+          "description": "Optional latitude used by Luma's nearby category feed",
+          "in": "query",
+          "maximum": 90,
+          "minimum": -90,
+          "name": "latitude",
+          "type": "number"
+        },
+        {
+          "description": "Optional longitude used by Luma's nearby category feed",
+          "in": "query",
+          "maximum": 180,
+          "minimum": -180,
+          "name": "longitude",
+          "type": "number"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "luma-discover": {
+      "id": "luma-discover",
+      "method": "GET",
+      "path": "/luma/discover",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "latitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "longitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Latitude of the point to discover around",
+          "in": "query",
+          "maximum": 90,
+          "minimum": -90,
+          "name": "latitude",
+          "required": true,
+          "type": "number",
+          "x-example": 40.7128
+        },
+        {
+          "description": "Longitude of the point to discover around",
+          "in": "query",
+          "maximum": 180,
+          "minimum": -180,
+          "name": "longitude",
+          "required": true,
+          "type": "number",
+          "x-example": -74.006
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "luma-event": {
+      "id": "luma-event",
+      "method": "GET",
+      "path": "/luma/event",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "event_api_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Public Luma event id returned by an event feed",
+          "in": "query",
+          "name": "event_api_id",
+          "required": true,
+          "type": "string",
+          "x-example": "evt-Haahe4AP6d6qVEg"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "luma-place": {
+      "id": "luma-place",
+      "method": "GET",
+      "path": "/luma/place",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Luma place page slug",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "nyc"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "luma-place-calendars": {
+      "id": "luma-place-calendars",
+      "method": "GET",
+      "path": "/luma/place-calendars",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Luma place page slug",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "nyc"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "luma-place-events": {
+      "id": "luma-place-events",
+      "method": "GET",
+      "path": "/luma/place-events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "place_slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "pagination_limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "pagination_cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Luma place page slug",
+          "in": "query",
+          "name": "place_slug",
+          "required": true,
+          "type": "string",
+          "x-example": "nyc"
+        },
+        {
+          "description": "Luma event search text",
+          "in": "query",
+          "name": "query",
+          "type": "string"
+        },
+        {
+          "default": 25,
+          "description": "Page size; Luma returns at most 50 entries",
+          "in": "query",
+          "minimum": 0,
+          "name": "pagination_limit",
+          "type": "integer"
+        },
+        {
+          "description": "Opaque cursor returned by Luma",
+          "in": "query",
+          "name": "pagination_cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "luma-places": {
+      "id": "luma-places",
+      "method": "GET",
+      "path": "/luma/places",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "latitude",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "longitude",
+          "in": "query",
+          "type": "number"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Latitude to order places by distance; requires longitude",
+          "in": "query",
+          "maximum": 90,
+          "minimum": -90,
+          "name": "latitude",
+          "type": "number",
+          "x-example": 40.7128
+        },
+        {
+          "description": "Longitude to order places by distance; requires latitude",
+          "in": "query",
+          "maximum": 180,
+          "minimum": -180,
+          "name": "longitude",
+          "type": "number",
+          "x-example": -74.006
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "luma-user": {
+      "id": "luma-user",
+      "method": "GET",
+      "path": "/luma/user",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "user",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "User api id (usr-...) from a host, featured guest or user_api_id, or a username",
+          "in": "query",
+          "name": "user",
+          "required": true,
+          "type": "string",
+          "x-example": "usr-xXuJUE648gOLmZs"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "luma-user-events": {
+      "id": "luma-user-events",
+      "method": "GET",
+      "path": "/luma/user-events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "user",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "period",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "future",
+            "past"
+          ]
+        },
+        {
+          "name": "pagination_limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "pagination_cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "User api id (usr-...) from a host or user_api_id",
+          "in": "query",
+          "name": "user",
+          "required": true,
+          "type": "string",
+          "x-example": "usr-xXuJUE648gOLmZs"
+        },
+        {
+          "description": "Which hosted events to list",
+          "enum": [
+            "future",
+            "past"
+          ],
+          "in": "query",
+          "name": "period",
+          "type": "string",
+          "x-example": "past"
+        },
+        {
+          "description": "Events per page, 1 to 50",
+          "in": "query",
+          "maximum": 50,
+          "minimum": 1,
+          "name": "pagination_limit",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "description": "Opaque cursor from a previous response's next_cursor",
+          "in": "query",
+          "name": "pagination_cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

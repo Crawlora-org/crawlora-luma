@@ -1,0 +1,2109 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "luma.CalendarDetailResponse": {
+      "properties": {
+        "avatar_palette": {
+          "type": "object"
+        },
+        "calendar": {
+          "$ref": "#/definitions/luma.PublicCalendar"
+        },
+        "categories": {
+          "type": "object"
+        },
+        "cover_image": {
+          "type": "object"
+        },
+        "event_start_ats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "featured_items": {
+          "items": {
+            "$ref": "#/definitions/luma.EventEntry"
+          },
+          "type": "array"
+        },
+        "follower_count": {
+          "type": "integer"
+        },
+        "has_upcoming_events": {
+          "type": "boolean"
+        },
+        "tags": {
+          "items": {
+            "$ref": "#/definitions/luma.CalendarTag"
+          },
+          "type": "array"
+        },
+        "upcoming": {
+          "$ref": "#/definitions/luma.PlaceEventsResponse"
+        },
+        "upcoming_event_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "luma.CalendarLocation": {
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "country_code": {
+          "type": "string"
+        },
+        "place_id": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "luma.CalendarTag": {
+      "properties": {
+        "api_id": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "upcoming_event_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "luma.CategoriesResponse": {
+      "properties": {
+        "entries": {
+          "items": {
+            "$ref": "#/definitions/luma.CategoryEntry"
+          },
+          "type": "array"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "next_cursor": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "luma.Category": {
+      "properties": {
+        "api_id": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "event_count": {
+          "type": "integer"
+        },
+        "hero_image_desktop_url": {
+          "type": "string"
+        },
+        "icon_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "num_upcoming_events": {
+          "type": "integer"
+        },
+        "page_title": {
+          "type": "string"
+        },
+        "simple_icon_url": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "social_image_url": {
+          "type": "string"
+        },
+        "subscriber_count": {
+          "type": "integer"
+        },
+        "tint_color": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "luma.CategoryDetailResponse": {
+      "properties": {
+        "category": {
+          "$ref": "#/definitions/luma.Category"
+        },
+        "featured_calendars": {
+          "items": {
+            "$ref": "#/definitions/luma.DiscoverCalendar"
+          },
+          "type": "array"
+        },
+        "num_upcoming_events": {
+          "type": "integer"
+        },
+        "subscriber_count": {
+          "type": "integer"
+        },
+        "timeline_calendars": {
+          "items": {
+            "$ref": "#/definitions/luma.DiscoverCalendar"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "luma.CategoryEntry": {
+      "properties": {
+        "api_id": {
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/definitions/luma.Category"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "event_count": {
+          "type": "integer"
+        },
+        "num_upcoming_events": {
+          "type": "integer"
+        },
+        "subscriber_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "luma.Coordinate": {
+      "properties": {
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "luma.DiscoverCalendar": {
+      "properties": {
+        "api_id": {
+          "description": "APIID is the wrapper's own id (a disccal- id); only category pages\npublish it. EventCount and SubscriberCount are published only there too.",
+          "type": "string"
+        },
+        "calendar": {
+          "$ref": "#/definitions/luma.PublicCalendar"
+        },
+        "end_date": {
+          "type": "string"
+        },
+        "event_count": {
+          "type": "integer"
+        },
+        "follower_count": {
+          "type": "integer"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "subscriber_count": {
+          "type": "integer"
+        },
+        "upcoming_event_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "luma.DiscoverCategory": {
+      "properties": {
+        "api_id": {
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/definitions/luma.Category"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "event_count": {
+          "type": "integer"
+        },
+        "num_upcoming_events": {
+          "type": "integer"
+        },
+        "subscriber_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "luma.DiscoverFeaturedPlace": {
+      "properties": {
+        "calendars": {
+          "items": {
+            "$ref": "#/definitions/luma.DiscoverCalendar"
+          },
+          "type": "array"
+        },
+        "distance_km": {
+          "type": "number"
+        },
+        "event_count": {
+          "type": "integer"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/definitions/luma.EventEntry"
+          },
+          "type": "array"
+        },
+        "num_events": {
+          "type": "integer"
+        },
+        "place": {
+          "$ref": "#/definitions/luma.Place"
+        }
+      },
+      "type": "object"
+    },
+    "luma.DiscoverResponse": {
+      "properties": {
+        "calendars": {
+          "items": {
+            "$ref": "#/definitions/luma.DiscoverCalendar"
+          },
+          "type": "array"
+        },
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/luma.DiscoverCategory"
+          },
+          "type": "array"
+        },
+        "featured_place": {
+          "$ref": "#/definitions/luma.DiscoverFeaturedPlace"
+        },
+        "places": {
+          "items": {
+            "$ref": "#/definitions/luma.PlaceEntry"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "luma.EventDetailResponse": {
+      "properties": {
+        "accepts_usdc_for_usd": {
+          "type": "boolean"
+        },
+        "api_id": {
+          "type": "string"
+        },
+        "calendar": {
+          "$ref": "#/definitions/luma.PublicCalendar"
+        },
+        "can_register_for_multiple_tickets": {
+          "type": "boolean"
+        },
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/luma.Category"
+          },
+          "type": "array"
+        },
+        "collaborating_calendars": {
+          "items": {
+            "$ref": "#/definitions/luma.PublicCalendar"
+          },
+          "type": "array"
+        },
+        "contact_host_via_chat": {
+          "type": "boolean"
+        },
+        "cover_image": {
+          "type": "object"
+        },
+        "cover_video": {
+          "type": "object"
+        },
+        "description": {
+          "type": "string"
+        },
+        "eth_address_requirement": {
+          "type": "string"
+        },
+        "event": {
+          "$ref": "#/definitions/luma.PublicEvent"
+        },
+        "faqs": {
+          "type": "object"
+        },
+        "featured_city": {
+          "$ref": "#/definitions/luma.FeaturedCity"
+        },
+        "featured_guests": {
+          "items": {
+            "$ref": "#/definitions/luma.PublicHost"
+          },
+          "type": "array"
+        },
+        "featured_infos": {
+          "type": "object"
+        },
+        "font_title": {
+          "type": "string"
+        },
+        "guest_count": {
+          "type": "integer"
+        },
+        "has_available_ticket_types": {
+          "type": "boolean"
+        },
+        "has_multiple_ticket_types": {
+          "type": "boolean"
+        },
+        "hosts": {
+          "items": {
+            "$ref": "#/definitions/luma.PublicHost"
+          },
+          "type": "array"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "name_requirement": {
+          "type": "string"
+        },
+        "payment_methods": {
+          "type": "object"
+        },
+        "phone_number_requirement": {
+          "type": "string"
+        },
+        "refund_policy": {
+          "type": "string"
+        },
+        "registration_availability": {
+          "type": "string"
+        },
+        "registration_questions": {
+          "type": "object"
+        },
+        "sessions": {
+          "type": "object"
+        },
+        "show_unlock_code_option": {
+          "type": "boolean"
+        },
+        "social_image": {
+          "type": "object"
+        },
+        "social_video": {
+          "type": "object"
+        },
+        "solana_address_requirement": {
+          "type": "string"
+        },
+        "sold_out": {
+          "type": "boolean"
+        },
+        "theme_meta": {
+          "type": "object"
+        },
+        "ticket_count": {
+          "type": "integer"
+        },
+        "ticket_info": {
+          "$ref": "#/definitions/luma.TicketInfo"
+        },
+        "ticket_times": {
+          "type": "object"
+        },
+        "ticket_transfer_enabled": {
+          "type": "boolean"
+        },
+        "ticket_types": {
+          "items": {
+            "$ref": "#/definitions/luma.TicketType"
+          },
+          "type": "array"
+        },
+        "tint_color": {
+          "type": "string"
+        },
+        "waitlist_active": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "luma.EventEntry": {
+      "properties": {
+        "api_id": {
+          "type": "string"
+        },
+        "calendar": {
+          "$ref": "#/definitions/luma.PublicCalendar"
+        },
+        "cover_image": {
+          "type": "object"
+        },
+        "event": {
+          "$ref": "#/definitions/luma.PublicEvent"
+        },
+        "featured_city": {
+          "$ref": "#/definitions/luma.FeaturedCity"
+        },
+        "featured_guests": {
+          "items": {
+            "$ref": "#/definitions/luma.PublicHost"
+          },
+          "type": "array"
+        },
+        "guest_count": {
+          "type": "integer"
+        },
+        "hosts": {
+          "items": {
+            "$ref": "#/definitions/luma.PublicHost"
+          },
+          "type": "array"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "registration_availability": {
+          "type": "string"
+        },
+        "start_at": {
+          "type": "string"
+        },
+        "status": {
+          "description": "Status and Platform are published on calendar feed entries only.",
+          "type": "string"
+        },
+        "submitted_by_user_api_id": {
+          "description": "SubmittedByUserAPIID is the user who submitted the event to the calendar.",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "$ref": "#/definitions/luma.CalendarTag"
+          },
+          "type": "array"
+        },
+        "ticket_count": {
+          "type": "integer"
+        },
+        "ticket_info": {
+          "$ref": "#/definitions/luma.TicketInfo"
+        },
+        "waitlist_active": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "luma.FeaturedCity": {
+      "properties": {
+        "api_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "luma.Place": {
+      "properties": {
+        "api_id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "event_count": {
+          "type": "integer"
+        },
+        "featured_event_api_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "geo_continent": {
+          "type": "string"
+        },
+        "geo_continent_name": {
+          "type": "string"
+        },
+        "hero_image_desktop_url": {
+          "type": "string"
+        },
+        "hero_image_mobile_url": {
+          "type": "string"
+        },
+        "hero_image_square_url": {
+          "type": "string"
+        },
+        "icon_url": {
+          "type": "string"
+        },
+        "is_launched": {
+          "type": "boolean"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "locales": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "publication_name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "social_image_url": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "tint_color": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "luma.PlaceCalendarsResponse": {
+      "properties": {
+        "calendars": {
+          "items": {
+            "$ref": "#/definitions/luma.PublicCalendar"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "luma.PlaceEntry": {
+      "properties": {
+        "distance_km": {
+          "type": "number"
+        },
+        "event_count": {
+          "type": "integer"
+        },
+        "num_events": {
+          "type": "integer"
+        },
+        "place": {
+          "$ref": "#/definitions/luma.Place"
+        }
+      },
+      "type": "object"
+    },
+    "luma.PlaceEventsResponse": {
+      "properties": {
+        "entries": {
+          "items": {
+            "$ref": "#/definitions/luma.EventEntry"
+          },
+          "type": "array"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "next_cursor": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "luma.PlaceResponse": {
+      "properties": {
+        "place": {
+          "$ref": "#/definitions/luma.Place"
+        }
+      },
+      "type": "object"
+    },
+    "luma.PlacesResponse": {
+      "properties": {
+        "ordered_by": {
+          "description": "OrderedBy is \"distance\" when coordinates were supplied, otherwise \"slug\".",
+          "type": "string"
+        },
+        "places": {
+          "items": {
+            "$ref": "#/definitions/luma.PlaceEntry"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "luma.PublicCalendar": {
+      "properties": {
+        "api_id": {
+          "type": "string"
+        },
+        "avatar_url": {
+          "type": "string"
+        },
+        "cover_image_url": {
+          "type": "string"
+        },
+        "description_short": {
+          "type": "string"
+        },
+        "end_date": {
+          "type": "string"
+        },
+        "event_submission_restriction": {
+          "type": "string"
+        },
+        "instagram_handle": {
+          "type": "string"
+        },
+        "is_verified": {
+          "type": "boolean"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "launch_status": {
+          "type": "string"
+        },
+        "linkedin_handle": {
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/definitions/luma.CalendarLocation"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "refund_policy": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "social_image_url": {
+          "type": "string"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "tiktok_handle": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "tint_color": {
+          "type": "string"
+        },
+        "twitter_handle": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        },
+        "youtube_handle": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "luma.PublicEvent": {
+      "properties": {
+        "api_id": {
+          "type": "string"
+        },
+        "calendar_api_id": {
+          "type": "string"
+        },
+        "coordinate": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/luma.Coordinate"
+            }
+          ],
+          "description": "Coordinate is the event's own point as Luma serves it, including for\nguests-only events (for which Luma serves a point but no address)."
+        },
+        "cover_url": {
+          "type": "string"
+        },
+        "end_at": {
+          "type": "string"
+        },
+        "event_type": {
+          "type": "string"
+        },
+        "geo_address_info": {
+          "$ref": "#/definitions/luma.PublicLocation"
+        },
+        "geo_address_visibility": {
+          "type": "string"
+        },
+        "hide_rsvp": {
+          "type": "boolean"
+        },
+        "location_type": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "one_to_one": {
+          "type": "boolean"
+        },
+        "recurrence_id": {
+          "type": "string"
+        },
+        "show_guest_list": {
+          "type": "boolean"
+        },
+        "social_image_url": {
+          "type": "string"
+        },
+        "start_at": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "user_api_id": {
+          "description": "UserAPIID is the host user's api id (usr-...), whose public profile is\nhttps://luma.com/user/<id>.",
+          "type": "string"
+        },
+        "visibility": {
+          "type": "string"
+        },
+        "waitlist_enabled": {
+          "type": "boolean"
+        },
+        "waitlist_status": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "luma.PublicHost": {
+      "properties": {
+        "api_id": {
+          "type": "string"
+        },
+        "avatar_url": {
+          "type": "string"
+        },
+        "bio_short": {
+          "type": "string"
+        },
+        "first_name": {
+          "type": "string"
+        },
+        "instagram_handle": {
+          "type": "string"
+        },
+        "is_verified": {
+          "type": "boolean"
+        },
+        "last_name": {
+          "type": "string"
+        },
+        "linkedin_handle": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "tiktok_handle": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "twitter_handle": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        },
+        "youtube_handle": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "luma.PublicLocation": {
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "apple_maps_place_id": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "city_state": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "country_code": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "full_address": {
+          "type": "string"
+        },
+        "localized": {
+          "type": "object"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "place_coordinate": {
+          "$ref": "#/definitions/luma.Coordinate"
+        },
+        "place_id": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "region_short": {
+          "type": "string"
+        },
+        "short_address": {
+          "type": "string"
+        },
+        "sublocality": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "luma.TicketInfo": {
+      "properties": {
+        "is_free": {
+          "type": "boolean"
+        },
+        "is_near_capacity": {
+          "type": "boolean"
+        },
+        "is_sold_out": {
+          "type": "boolean"
+        },
+        "max_price": {
+          "$ref": "#/definitions/luma.TicketPrice"
+        },
+        "price": {
+          "$ref": "#/definitions/luma.TicketPrice"
+        },
+        "require_approval": {
+          "type": "boolean"
+        },
+        "spots_remaining": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "luma.TicketPrice": {
+      "properties": {
+        "cents": {
+          "type": "integer"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "is_flexible": {
+          "type": "boolean"
+        },
+        "min_cents": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "luma.TicketType": {
+      "properties": {
+        "api_id": {
+          "type": "string"
+        },
+        "cents": {
+          "type": "integer"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "end_at": {
+          "type": "string"
+        },
+        "ethereum_token_requirements": {
+          "type": "object"
+        },
+        "event_api_id": {
+          "type": "string"
+        },
+        "is_disabled": {
+          "type": "boolean"
+        },
+        "is_flexible": {
+          "type": "boolean"
+        },
+        "is_hidden": {
+          "type": "boolean"
+        },
+        "max_capacity": {
+          "type": "integer"
+        },
+        "max_per_guest": {
+          "type": "integer"
+        },
+        "membership_restriction": {
+          "type": "object"
+        },
+        "min_cents": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "num_guests": {
+          "type": "integer"
+        },
+        "num_tickets_registered": {
+          "type": "integer"
+        },
+        "position": {
+          "type": "string"
+        },
+        "require_approval": {
+          "type": "boolean"
+        },
+        "spots_remaining": {
+          "type": "integer"
+        },
+        "start_at": {
+          "type": "string"
+        },
+        "time_window_name_format": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "tint_color": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "valid_end_at": {
+          "type": "string"
+        },
+        "valid_start_at": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "luma.UserEventsResponse": {
+      "properties": {
+        "entries": {
+          "items": {
+            "$ref": "#/definitions/luma.EventEntry"
+          },
+          "type": "array"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "next_cursor": {
+          "type": "string"
+        },
+        "period": {
+          "enum": [
+            "future",
+            "past"
+          ],
+          "type": "string"
+        },
+        "user_api_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "luma.UserResponse": {
+      "properties": {
+        "block_robots": {
+          "description": "BlockRobots is Luma's flag asking search engines not to index the page.",
+          "type": "boolean"
+        },
+        "event_attended_count": {
+          "type": "integer"
+        },
+        "event_hosted_count": {
+          "description": "EventHostedCount counts the events the user has hosted, and\nEventAttendedCount the events the user attended, as Luma counts them.",
+          "type": "integer"
+        },
+        "joined_at": {
+          "description": "JoinedAt is when the user joined Luma.",
+          "type": "string"
+        },
+        "profile_url": {
+          "description": "ProfileURL is the public profile page the data backs.",
+          "type": "string"
+        },
+        "user": {
+          "$ref": "#/definitions/luma.PublicHost"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/luma/calendar": {
+      "get": {
+        "description": "Returns public calendar details with its full public profile, follower and upcoming-event counts, cover image, current tags, featured items and initial upcoming events from the public calendar page. Personal, membership, subscription and payment fields are omitted. Use luma-calendar-events for past or date-specific feeds.",
+        "operationId": "luma-calendar",
+        "parameters": [
+          {
+            "description": "Public Luma calendar slug, such as philosophy",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "philosophy"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/luma.CalendarDetailResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a public Luma calendar",
+        "tags": [
+          "luma"
+        ]
+      }
+    },
+    "/luma/calendar-events": {
+      "get": {
+        "description": "Returns public future, past, or date-specific events for one calendar. `period` accepts `future`, `past`, or `specific`; the last value requires RFC3339 `after` and `before` timestamps.",
+        "operationId": "luma-calendar-events",
+        "parameters": [
+          {
+            "description": "Calendar API id from luma-place-calendars",
+            "in": "query",
+            "name": "calendar_api_id",
+            "required": true,
+            "type": "string",
+            "x-example": "cal-dGP82mVkrg1FRmr"
+          },
+          {
+            "default": "future",
+            "description": "Calendar event period",
+            "enum": [
+              "future",
+              "past",
+              "specific"
+            ],
+            "in": "query",
+            "name": "period",
+            "type": "string"
+          },
+          {
+            "description": "RFC3339 start time; required for period=specific",
+            "format": "date-time",
+            "in": "query",
+            "name": "after",
+            "type": "string"
+          },
+          {
+            "description": "RFC3339 end time; required for period=specific",
+            "format": "date-time",
+            "in": "query",
+            "name": "before",
+            "type": "string"
+          },
+          {
+            "default": 20,
+            "description": "Page size; 0 returns all entries in the selected period",
+            "in": "query",
+            "minimum": 0,
+            "name": "pagination_limit",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque cursor returned by Luma",
+            "in": "query",
+            "name": "pagination_cursor",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/luma.PlaceEventsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List events for a public Luma calendar",
+        "tags": [
+          "luma"
+        ]
+      }
+    },
+    "/luma/categories": {
+      "get": {
+        "description": "Returns Luma's complete current public event-category list with each category's event counts, subscriber count and creation time. Use each category slug with the category detail or event-feed endpoint.",
+        "operationId": "luma-categories",
+        "parameters": [
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/luma.CategoriesResponse"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Luma event categories",
+        "tags": [
+          "luma"
+        ]
+      }
+    },
+    "/luma/category": {
+      "get": {
+        "description": "Returns public category details and its public featured/timeline calendars, each with its full public profile and the follower, subscriber and event counts the page publishes. The slug must be one of `family`, `books`, `games`, `tech`, `food`, `ai`, `running`, `arts`, `climate`, `fitness`, `wellness`, or `crypto`.",
+        "operationId": "luma-category",
+        "parameters": [
+          {
+            "description": "Luma category slug",
+            "enum": [
+              "family",
+              "books",
+              "games",
+              "tech",
+              "food",
+              "ai",
+              "running",
+              "arts",
+              "climate",
+              "fitness",
+              "wellness",
+              "crypto"
+            ],
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "tech"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/luma.CategoryDetailResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Luma event category",
+        "tags": [
+          "luma"
+        ]
+      }
+    },
+    "/luma/category-events": {
+      "get": {
+        "description": "Returns public event cards in a Luma category. The category slug must be one of `family`, `books`, `games`, `tech`, `food`, `ai`, `running`, `arts`, `climate`, `fitness`, `wellness`, or `crypto`. Query, cursor, page limit, and optional coordinates mirror Luma's category feed. Follow `next_cursor` only when `has_more` is true.",
+        "operationId": "luma-category-events",
+        "parameters": [
+          {
+            "description": "Luma category slug",
+            "enum": [
+              "family",
+              "books",
+              "games",
+              "tech",
+              "food",
+              "ai",
+              "running",
+              "arts",
+              "climate",
+              "fitness",
+              "wellness",
+              "crypto"
+            ],
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "tech"
+          },
+          {
+            "description": "Luma event search text",
+            "in": "query",
+            "name": "query",
+            "type": "string"
+          },
+          {
+            "default": 25,
+            "description": "Page size; Luma returns at most 50 entries",
+            "in": "query",
+            "minimum": 0,
+            "name": "pagination_limit",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque cursor returned by Luma",
+            "in": "query",
+            "name": "pagination_cursor",
+            "type": "string"
+          },
+          {
+            "description": "Optional latitude used by Luma's nearby category feed",
+            "in": "query",
+            "maximum": 90,
+            "minimum": -90,
+            "name": "latitude",
+            "type": "number"
+          },
+          {
+            "description": "Optional longitude used by Luma's nearby category feed",
+            "in": "query",
+            "maximum": 180,
+            "minimum": -180,
+            "name": "longitude",
+            "type": "number"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/luma.PlaceEventsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List and search events in a Luma category",
+        "tags": [
+          "luma"
+        ]
+      }
+    },
+    "/luma/discover": {
+      "get": {
+        "description": "Returns Luma's global discovery page for the supplied point: the nearest featured place with its featured events and local calendars (omitted when no Luma place is close enough), featured community calendars with follower and upcoming-event counts, every category with event and subscriber counts, and the place directory ordered by distance. Coordinates are required; the service never infers a location.",
+        "operationId": "luma-discover",
+        "parameters": [
+          {
+            "description": "Latitude of the point to discover around",
+            "in": "query",
+            "maximum": 90,
+            "minimum": -90,
+            "name": "latitude",
+            "required": true,
+            "type": "number",
+            "x-example": 40.7128
+          },
+          {
+            "description": "Longitude of the point to discover around",
+            "in": "query",
+            "maximum": 180,
+            "minimum": -180,
+            "name": "longitude",
+            "required": true,
+            "type": "number",
+            "x-example": -74.006
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/luma.DiscoverResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Luma's discovery page for a location",
+        "tags": [
+          "luma"
+        ]
+      }
+    },
+    "/luma/event": {
+      "get": {
+        "description": "Returns public event details: the event page's description, FAQs, sessions, registration questions, featured cities and pages, images and theme, categories, host profiles with their user ids, featured guests, the calendar profile, ticket availability and every ticket type with its price range, capacity and counts, plus the event point and, when Luma serves it, the street address. The guest, host and manager blocks, viewer state, payment and tracking setup are omitted.",
+        "operationId": "luma-event",
+        "parameters": [
+          {
+            "description": "Public Luma event id returned by an event feed",
+            "in": "query",
+            "name": "event_api_id",
+            "required": true,
+            "type": "string",
+            "x-example": "evt-Haahe4AP6d6qVEg"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/luma.EventDetailResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a public Luma event",
+        "tags": [
+          "luma"
+        ]
+      }
+    },
+    "/luma/place": {
+      "get": {
+        "description": "Returns public place details from a Luma place page, including its name, slug, time zone, public coordinates, description, and event metadata.",
+        "operationId": "luma-place",
+        "parameters": [
+          {
+            "description": "Luma place page slug",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "nyc"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/luma.PlaceResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Luma place",
+        "tags": [
+          "luma"
+        ]
+      }
+    },
+    "/luma/place-calendars": {
+      "get": {
+        "description": "Returns calendars that Luma publicly lists for a place, each with its full public profile (tint colour, website, social handles, launch status, home city and point, refund policy). Personal and blocked calendars are omitted.",
+        "operationId": "luma-place-calendars",
+        "parameters": [
+          {
+            "description": "Luma place page slug",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "nyc"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/luma.PlaceCalendarsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List public calendars for a Luma place",
+        "tags": [
+          "luma"
+        ]
+      }
+    },
+    "/luma/place-events": {
+      "get": {
+        "description": "Returns public event cards for a Luma place, each with the event's flags, cover palette, host profiles with their user ids, featured guests and calendar profile, and the event point and, when Luma serves it, the street address. The optional query, page limit, and cursor mirror the place's public event feed. Follow the returned `next_cursor` only when `has_more` is true.",
+        "operationId": "luma-place-events",
+        "parameters": [
+          {
+            "description": "Luma place page slug",
+            "in": "query",
+            "name": "place_slug",
+            "required": true,
+            "type": "string",
+            "x-example": "nyc"
+          },
+          {
+            "description": "Luma event search text",
+            "in": "query",
+            "name": "query",
+            "type": "string"
+          },
+          {
+            "default": 25,
+            "description": "Page size; Luma returns at most 50 entries",
+            "in": "query",
+            "minimum": 0,
+            "name": "pagination_limit",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque cursor returned by Luma",
+            "in": "query",
+            "name": "pagination_cursor",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/luma.PlaceEventsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List and search public events for a Luma place",
+        "tags": [
+          "luma"
+        ]
+      }
+    },
+    "/luma/places": {
+      "get": {
+        "description": "Returns Luma's complete current directory of city places with their event counts. Use each place `slug` with luma-place, luma-place-events and luma-place-calendars. Without coordinates the directory is ordered by slug; with `latitude` and `longitude` it is ordered nearest first and each entry carries `distance_km`.",
+        "operationId": "luma-places",
+        "parameters": [
+          {
+            "description": "Latitude to order places by distance; requires longitude",
+            "in": "query",
+            "maximum": 90,
+            "minimum": -90,
+            "name": "latitude",
+            "type": "number",
+            "x-example": 40.7128
+          },
+          {
+            "description": "Longitude to order places by distance; requires latitude",
+            "in": "query",
+            "maximum": 180,
+            "minimum": -180,
+            "name": "longitude",
+            "type": "number",
+            "x-example": -74.006
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/luma.PlacesResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Luma places",
+        "tags": [
+          "luma"
+        ]
+      }
+    },
+    "/luma/user": {
+      "get": {
+        "description": "Returns the public profile behind https://luma.com/user/<api id>: the user's api id, display name, username, first and last name, short bio, website, Instagram, Twitter, LinkedIn, TikTok and YouTube handles, avatar, time zone and verified flag, plus when they joined, how many events they have hosted and attended, and Luma's no-index flag for the page. The user is the api id (usr-...) that luma-event, luma-place-events, luma-calendar-events and luma-discover return in every host and featured guest, in event.user_api_id and in submitted_by_user_api_id; a username also resolves. Use luma-user-events for the events the user hosts. An unknown user is a not-found. Luma shows no follower, following or hosted-calendar lists on this page, so none are returned, and the viewer-specific events-together count is not returned.",
+        "operationId": "luma-user",
+        "parameters": [
+          {
+            "description": "User api id (usr-...) from a host, featured guest or user_api_id, or a username",
+            "in": "query",
+            "name": "user",
+            "required": true,
+            "type": "string",
+            "x-example": "usr-xXuJUE648gOLmZs"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/luma.UserResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a public Luma user profile",
+        "tags": [
+          "luma"
+        ]
+      }
+    },
+    "/luma/user-events": {
+      "get": {
+        "description": "Returns one page of the public events a Luma user hosts, upcoming (period future, the default) or past, in Luma's own order, as the same event cards luma-place-events returns, including events on the user's personal calendar. The user is the api id (usr-...) that the event routes return in hosts and user_api_id. pagination_limit is 1 to 50 (the source's page size is 50 and larger values are clamped, so they are rejected); follow next_cursor only while has_more is true. Luma answers an unknown user id with an empty list, so an empty page does not prove the user exists: check luma-user.",
+        "operationId": "luma-user-events",
+        "parameters": [
+          {
+            "description": "User api id (usr-...) from a host or user_api_id",
+            "in": "query",
+            "name": "user",
+            "required": true,
+            "type": "string",
+            "x-example": "usr-xXuJUE648gOLmZs"
+          },
+          {
+            "description": "Which hosted events to list",
+            "enum": [
+              "future",
+              "past"
+            ],
+            "in": "query",
+            "name": "period",
+            "type": "string",
+            "x-example": "past"
+          },
+          {
+            "description": "Events per page, 1 to 50",
+            "in": "query",
+            "maximum": 50,
+            "minimum": 1,
+            "name": "pagination_limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Opaque cursor from a previous response's next_cursor",
+            "in": "query",
+            "name": "pagination_cursor",
+            "type": "string"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/luma.UserEventsResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the public events a Luma user hosts",
+        "tags": [
+          "luma"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "luma"
+    }
+  ]
+}
