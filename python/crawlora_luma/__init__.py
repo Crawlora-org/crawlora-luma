@@ -6,10 +6,10 @@ from .operations import OPERATION_COUNT, OPERATION_IDS, PLATFORM
 
 Client = LumaClient
 AsyncClient = AsyncLumaClient
-__version__ = '0.1.0'
+__version__ = '0.2.0'
 DISPLAY_NAME = 'Luma'
 PLATFORM = 'luma'
-CONTRACT_REVISION = 'sha256:1bd4a5a5016d82f4e03982650091822d9fd32cb21ffb925df507fba88b609922'
+CONTRACT_REVISION = 'sha256:5f30b2f2266da7ab9e14ecce66d09f764823d5a82a53ec880d114a0e1b5f2fcb'
 
 __all__ = [
     "LumaClient", "AsyncLumaClient", "Client", "AsyncClient",

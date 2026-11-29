@@ -1186,13 +1186,6 @@
             "required": true,
             "type": "string",
             "x-example": "philosophy"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1287,13 +1280,6 @@
             "in": "query",
             "name": "pagination_cursor",
             "type": "string"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1340,15 +1326,6 @@
       "get": {
         "description": "Returns Luma's complete current public event-category list with each category's event counts, subscriber count and creation time. Use each category slug with the category detail or event-feed endpoint.",
         "operationId": "luma-categories",
-        "parameters": [
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
-          }
-        ],
         "produces": [
           "application/json"
         ],
@@ -1403,13 +1380,6 @@
             "required": true,
             "type": "string",
             "x-example": "tech"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1508,13 +1478,6 @@
             "minimum": -180,
             "name": "longitude",
             "type": "number"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1575,13 +1538,6 @@
             "required": true,
             "type": "number",
             "x-example": -74.006
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1630,13 +1586,6 @@
             "required": true,
             "type": "string",
             "x-example": "evt-Haahe4AP6d6qVEg"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1691,13 +1640,6 @@
             "required": true,
             "type": "string",
             "x-example": "nyc"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1752,13 +1694,6 @@
             "required": true,
             "type": "string",
             "x-example": "nyc"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1833,13 +1768,6 @@
             "in": "query",
             "name": "pagination_cursor",
             "type": "string"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1904,13 +1832,6 @@
             "name": "longitude",
             "type": "number",
             "x-example": -74.006
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1959,13 +1880,6 @@
             "required": true,
             "type": "string",
             "x-example": "usr-xXuJUE648gOLmZs"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2045,13 +1959,6 @@
             "description": "Opaque cursor from a previous response's next_cursor",
             "in": "query",
             "name": "pagination_cursor",
-            "type": "string"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
             "type": "string"
           }
         ],
