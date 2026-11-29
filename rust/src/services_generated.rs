@@ -13,7 +13,9 @@ pub struct Services {
 impl Services {
     pub(crate) fn new(inner: Arc<ClientInner>) -> Self {
         Self {
-            luma: LumaApi { inner: Arc::clone(&inner) },
+            luma: LumaApi {
+                inner: Arc::clone(&inner),
+            },
         }
     }
 }
@@ -139,64 +141,89 @@ pub struct LumaApi {
 
 impl LumaApi {
     pub async fn calendar(&self, params: LumaCalendarParams) -> Result<ApiResponse, Error> {
-        self.inner.call("luma-calendar", &params, RequestOptions::default()).await
+        self.inner
+            .call("luma-calendar", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn calendar_events(
         &self,
         params: LumaCalendarEventsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("luma-calendar-events", &params, RequestOptions::default()).await
+        self.inner
+            .call("luma-calendar-events", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn categories(&self, params: LumaCategoriesParams) -> Result<ApiResponse, Error> {
-        self.inner.call("luma-categories", &params, RequestOptions::default()).await
+        self.inner
+            .call("luma-categories", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn category(&self, params: LumaCategoryParams) -> Result<ApiResponse, Error> {
-        self.inner.call("luma-category", &params, RequestOptions::default()).await
+        self.inner
+            .call("luma-category", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn category_events(
         &self,
         params: LumaCategoryEventsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("luma-category-events", &params, RequestOptions::default()).await
+        self.inner
+            .call("luma-category-events", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn discover(&self, params: LumaDiscoverParams) -> Result<ApiResponse, Error> {
-        self.inner.call("luma-discover", &params, RequestOptions::default()).await
+        self.inner
+            .call("luma-discover", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn event(&self, params: LumaEventParams) -> Result<ApiResponse, Error> {
-        self.inner.call("luma-event", &params, RequestOptions::default()).await
+        self.inner
+            .call("luma-event", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn place(&self, params: LumaPlaceParams) -> Result<ApiResponse, Error> {
-        self.inner.call("luma-place", &params, RequestOptions::default()).await
+        self.inner
+            .call("luma-place", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn place_calendars(
         &self,
         params: LumaPlaceCalendarsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("luma-place-calendars", &params, RequestOptions::default()).await
+        self.inner
+            .call("luma-place-calendars", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn place_events(&self, params: LumaPlaceEventsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("luma-place-events", &params, RequestOptions::default()).await
+        self.inner
+            .call("luma-place-events", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn places(&self, params: LumaPlacesParams) -> Result<ApiResponse, Error> {
-        self.inner.call("luma-places", &params, RequestOptions::default()).await
+        self.inner
+            .call("luma-places", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn user(&self, params: LumaUserParams) -> Result<ApiResponse, Error> {
-        self.inner.call("luma-user", &params, RequestOptions::default()).await
+        self.inner
+            .call("luma-user", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn user_events(&self, params: LumaUserEventsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("luma-user-events", &params, RequestOptions::default()).await
+        self.inner
+            .call("luma-user-events", &params, RequestOptions::default())
+            .await
     }
-
 }
