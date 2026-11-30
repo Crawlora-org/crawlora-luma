@@ -22,6 +22,7 @@ export interface ModelLumaEventEntry {
   "calendar"?: ModelLumaPublicCalendar;
   "cover_image"?: Record<string, unknown>;
   "event"?: ModelLumaPublicEvent;
+  "extras"?: Record<string, unknown>;
   "featured_city"?: ModelLumaFeaturedCity;
   "featured_guests"?: Array<ModelLumaPublicHost>;
   "guest_count"?: number;
@@ -65,6 +66,7 @@ export interface ModelLumaPublicHost {
   "api_id"?: string;
   "avatar_url"?: string;
   "bio_short"?: string;
+  "extras"?: Record<string, unknown>;
   "first_name"?: string;
   "instagram_handle"?: string;
   "is_verified"?: boolean;
@@ -92,6 +94,7 @@ export interface ModelLumaPublicEvent {
   "cover_url"?: string;
   "end_at"?: string;
   "event_type"?: string;
+  "extras"?: Record<string, unknown>;
   "geo_address_info"?: ModelLumaPublicLocation;
   "geo_address_visibility"?: string;
   "hide_rsvp"?: boolean;
@@ -136,13 +139,17 @@ export interface ModelLumaCoordinate {
 }
 
 export interface ModelLumaPublicCalendar {
+  "access_level"?: string;
   "api_id"?: string;
   "avatar_url"?: string;
   "cover_image_url"?: string;
   "description_short"?: string;
   "end_date"?: string;
   "event_submission_restriction"?: string;
+  "extras"?: Record<string, unknown>;
   "instagram_handle"?: string;
+  "is_blocked"?: boolean;
+  "is_personal"?: boolean;
   "is_verified"?: boolean;
   "latitude"?: number;
   "launch_status"?: string;
@@ -175,6 +182,7 @@ export interface ModelLumaUserResponse {
   "block_robots"?: boolean;
   "event_attended_count"?: number;
   "event_hosted_count"?: number;
+  "extras"?: Record<string, unknown>;
   "joined_at"?: string;
   "profile_url"?: string;
   "user"?: ModelLumaPublicHost;
@@ -243,6 +251,7 @@ export interface ModelLumaEventDetailResponse {
   "description"?: string;
   "eth_address_requirement"?: string;
   "event"?: ModelLumaPublicEvent;
+  "extras"?: Record<string, unknown>;
   "faqs"?: Record<string, unknown>;
   "featured_city"?: ModelLumaFeaturedCity;
   "featured_guests"?: Array<ModelLumaPublicHost>;
@@ -344,6 +353,7 @@ export interface ModelLumaDiscoverCalendar {
   "calendar"?: ModelLumaPublicCalendar;
   "end_date"?: string;
   "event_count"?: number;
+  "extras"?: Record<string, unknown>;
   "follower_count"?: number;
   "start_date"?: string;
   "subscriber_count"?: number;
@@ -355,6 +365,7 @@ export interface ModelLumaDiscoverCategory {
   "category"?: ModelLumaCategory;
   "created_at"?: string;
   "event_count"?: number;
+  "extras"?: Record<string, unknown>;
   "num_upcoming_events"?: number;
   "subscriber_count"?: number;
 }
@@ -388,6 +399,7 @@ export interface ModelLumaCalendarDetailResponse {
   "categories"?: Record<string, unknown>;
   "cover_image"?: Record<string, unknown>;
   "event_start_ats"?: Array<string>;
+  "extras"?: Record<string, unknown>;
   "featured_items"?: Array<ModelLumaEventEntry>;
   "follower_count"?: number;
   "has_upcoming_events"?: boolean;

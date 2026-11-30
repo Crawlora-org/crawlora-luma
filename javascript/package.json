@@ -1,6 +1,6 @@
 {
   "name": "@crawlora-org/luma",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Crawlora Luma API client with 13 endpoints for public event, calendar, category, and place discovery",
   "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=luma-javascript-homepage",
   "bugs": { "url": "https://github.com/Crawlora-org/crawlora-luma/issues" },

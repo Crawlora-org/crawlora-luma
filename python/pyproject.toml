@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "crawlora-luma"
-version = "0.2.0"
+version = "0.3.0"
 description = "Crawlora Luma API client with 13 endpoints for public event, calendar, category, and place discovery"
 readme = "README.md"
 keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "luma", "luma-api", "luma-scraper", "luma-data", "luma-public-event", "luma-calendar", "luma-category", "luma-place-discovery"]

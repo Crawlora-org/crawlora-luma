@@ -37,6 +37,10 @@
           },
           "type": "array"
         },
+        "extras": {
+          "description": "Extras carries every upstream key the typed fields do not model, mirroring\nthe upstream shape (maintainer decision 2026-11-30).",
+          "type": "object"
+        },
         "featured_items": {
           "items": {
             "$ref": "#/definitions/luma.EventEntry"
@@ -243,6 +247,10 @@
         "event_count": {
           "type": "integer"
         },
+        "extras": {
+          "description": "Extras carries every upstream key the typed fields do not model, mirroring\nthe upstream shape (maintainer decision 2026-11-30).",
+          "type": "object"
+        },
         "follower_count": {
           "type": "integer"
         },
@@ -271,6 +279,10 @@
         },
         "event_count": {
           "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key the typed fields do not model, mirroring\nthe upstream shape (maintainer decision 2026-11-30).",
+          "type": "object"
         },
         "num_upcoming_events": {
           "type": "integer"
@@ -379,6 +391,10 @@
         },
         "event": {
           "$ref": "#/definitions/luma.PublicEvent"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key the typed fields do not model, mirroring\nthe upstream shape (maintainer decision 2026-11-30).",
+          "type": "object"
         },
         "faqs": {
           "type": "object"
@@ -498,6 +514,10 @@
         },
         "event": {
           "$ref": "#/definitions/luma.PublicEvent"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key the typed fields do not model, mirroring\nthe upstream shape (maintainer decision 2026-11-30).",
+          "type": "object"
         },
         "featured_city": {
           "$ref": "#/definitions/luma.FeaturedCity"
@@ -710,6 +730,9 @@
     },
     "luma.PublicCalendar": {
       "properties": {
+        "access_level": {
+          "type": "string"
+        },
         "api_id": {
           "type": "string"
         },
@@ -728,8 +751,19 @@
         "event_submission_restriction": {
           "type": "string"
         },
+        "extras": {
+          "description": "Extras carries every upstream key the typed fields do not model, mirroring\nthe upstream shape (maintainer decision 2026-11-30).",
+          "type": "object"
+        },
         "instagram_handle": {
           "type": "string"
+        },
+        "is_blocked": {
+          "type": "boolean"
+        },
+        "is_personal": {
+          "description": "IsPersonal, IsBlocked and AccessLevel are Luma's own flags; personal,\nblocked and non-public calendars are returned, not dropped.",
+          "type": "boolean"
         },
         "is_verified": {
           "type": "boolean"
@@ -810,6 +844,10 @@
         "event_type": {
           "type": "string"
         },
+        "extras": {
+          "description": "Extras carries every upstream key the typed fields do not model, mirroring\nthe upstream shape (maintainer decision 2026-11-30).",
+          "type": "object"
+        },
         "geo_address_info": {
           "$ref": "#/definitions/luma.PublicLocation"
         },
@@ -872,6 +910,10 @@
         },
         "bio_short": {
           "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key the typed fields do not model, mirroring\nthe upstream shape (maintainer decision 2026-11-30).",
+          "type": "object"
         },
         "first_name": {
           "type": "string"
@@ -1137,6 +1179,10 @@
           "description": "EventHostedCount counts the events the user has hosted, and\nEventAttendedCount the events the user attended, as Luma counts them.",
           "type": "integer"
         },
+        "extras": {
+          "description": "Extras carries every upstream profile key the typed fields do not model\n(event_together_count, block_status, ...), mirroring the upstream shape.",
+          "type": "object"
+        },
         "joined_at": {
           "description": "JoinedAt is when the user joined Luma.",
           "type": "string"
@@ -1176,7 +1222,7 @@
   "paths": {
     "/luma/calendar": {
       "get": {
-        "description": "Returns public calendar details with its full public profile, follower and upcoming-event counts, cover image, current tags, featured items and initial upcoming events from the public calendar page. Personal, membership, subscription and payment fields are omitted. Use luma-calendar-events for past or date-specific feeds.",
+        "description": "Returns public calendar details with its full public profile, follower and upcoming-event counts, cover image, current tags, featured items and initial upcoming events from the public calendar page. Personal-calendar, membership, subscription and payment fields come back in extras. Use luma-calendar-events for past or date-specific feeds.",
         "operationId": "luma-calendar",
         "parameters": [
           {
@@ -1576,7 +1622,7 @@
     },
     "/luma/event": {
       "get": {
-        "description": "Returns public event details: the event page's description, FAQs, sessions, registration questions, featured cities and pages, images and theme, categories, host profiles with their user ids, featured guests, the calendar profile, ticket availability and every ticket type with its price range, capacity and counts, plus the event point and, when Luma serves it, the street address. The guest, host and manager blocks, viewer state, payment and tracking setup are omitted.",
+        "description": "Returns public event details: the event page's description, FAQs, sessions, registration questions, featured cities and pages, images and theme, categories, host profiles with their user ids, featured guests, the calendar profile, ticket availability and every ticket type with its price range, capacity and counts, plus the event point and, when Luma serves it, the street address. The guest, host and manager blocks, viewer state, payment and tracking setup come back in extras.",
         "operationId": "luma-event",
         "parameters": [
           {
@@ -1684,7 +1730,7 @@
     },
     "/luma/place-calendars": {
       "get": {
-        "description": "Returns calendars that Luma publicly lists for a place, each with its full public profile (tint colour, website, social handles, launch status, home city and point, refund policy). Personal and blocked calendars are omitted.",
+        "description": "Returns calendars that Luma publicly lists for a place, each with its full public profile (tint colour, website, social handles, launch status, home city and point, refund policy). Personal, blocked and non-public calendars are included, flagged by is_personal, is_blocked and access_level.",
         "operationId": "luma-place-calendars",
         "parameters": [
           {
@@ -1870,7 +1916,7 @@
     },
     "/luma/user": {
       "get": {
-        "description": "Returns the public profile behind https://luma.com/user/<api id>: the user's api id, display name, username, first and last name, short bio, website, Instagram, Twitter, LinkedIn, TikTok and YouTube handles, avatar, time zone and verified flag, plus when they joined, how many events they have hosted and attended, and Luma's no-index flag for the page. The user is the api id (usr-...) that luma-event, luma-place-events, luma-calendar-events and luma-discover return in every host and featured guest, in event.user_api_id and in submitted_by_user_api_id; a username also resolves. Use luma-user-events for the events the user hosts. An unknown user is a not-found. Luma shows no follower, following or hosted-calendar lists on this page, so none are returned, and the viewer-specific events-together count is not returned.",
+        "description": "Returns the public profile behind https://luma.com/user/<api id>: the user's api id, display name, username, first and last name, short bio, website, Instagram, Twitter, LinkedIn, TikTok and YouTube handles, avatar, time zone and verified flag, plus when they joined, how many events they have hosted and attended, and Luma's no-index flag for the page. The user is the api id (usr-...) that luma-event, luma-place-events, luma-calendar-events and luma-discover return in every host and featured guest, in event.user_api_id and in submitted_by_user_api_id; a username also resolves. Use luma-user-events for the events the user hosts. An unknown user is a not-found. Luma shows no follower, following or hosted-calendar lists on this page, so none are returned, and the viewer-specific events-together count and block status come back in extras.",
         "operationId": "luma-user",
         "parameters": [
           {

@@ -26,7 +26,7 @@ test("serializes required query/path values, adds API key and platform User-Agen
   await client.request("luma-calendar", {"slug": "sample"});
   assert.match(seen.url, /\/luma\/calendar/);
   assert.equal(seen.headers["x-api-key"], "secret");
-  assert.equal(seen.headers["user-agent"], "crawlora-luma-js/0.2.0");
+  assert.equal(seen.headers["user-agent"], "crawlora-luma-js/0.3.0");
 });
 
 test("allows caller User-Agent override and response text mode", async () => {

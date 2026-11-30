@@ -2,11 +2,11 @@
   "api_path_prefix": "/luma/",
   "async_class_name": "AsyncLumaClient",
   "class_name": "LumaClient",
-  "contract_revision": "sha256:5f30b2f2266da7ab9e14ecce66d09f764823d5a82a53ec880d114a0e1b5f2fcb",
+  "contract_revision": "sha256:f42a1dccf3bf22094c347f53223922a74ed7eaa182d0eaf7748f7b8442c8a81c",
   "display_name": "Luma",
   "general_sdk_version": "1.50.0-sdk.1",
   "golang_module_name": "github.com/Crawlora-org/crawlora-luma",
-  "golang_version": "0.2.0",
+  "golang_version": "0.3.0",
   "group_name": "luma",
   "java_description": "Java client for Crawlora's hosted Luma API, with public event, calendar, category, and place discovery. Requires a Crawlora API key.",
   "maven_artifact_id": "crawlora-luma",
@@ -18,6 +18,13 @@
   "platform": "luma",
   "python_name": "crawlora-luma",
   "releases": [
+    {
+      "changes": [
+        "Updated operation contracts: luma-calendar, luma-calendar-events, luma-category, luma-category-events, luma-discover, luma-event, luma-place-calendars, luma-place-events, luma-user, luma-user-events."
+      ],
+      "date": "2026-11-30",
+      "version": "0.3.0"
+    },
     {
       "changes": [
         "Updated operation contracts: luma-calendar, luma-calendar-events, luma-categories, luma-category, luma-category-events, luma-discover, luma-event, luma-place, luma-place-calendars, luma-place-events, luma-places, luma-user, luma-user-events."
@@ -38,6 +45,6 @@
   "ruby_gem_name": "crawlora-luma",
   "rust_crate_name": "crawlora-luma",
   "rust_module_name": "crawlora_luma",
-  "source_contract_sha256": "1bd4a5a5016d82f4e03982650091822d9fd32cb21ffb925df507fba88b609922",
-  "version": "0.2.0"
+  "source_contract_sha256": "94666cc0ac9c790e6660ad6124069f4bcfa133d995b1ce371a8674f716e280a4",
+  "version": "0.3.0"
 }

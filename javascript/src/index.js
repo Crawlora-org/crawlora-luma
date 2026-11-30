@@ -9,7 +9,7 @@ import {
 
 export class LumaClient extends CrawloraClient {
   constructor(options = {}) {
-    super({ ...options, userAgent: options.userAgent ?? "crawlora-luma-js/0.2.0" });
+    super({ ...options, userAgent: options.userAgent ?? "crawlora-luma-js/0.3.0" });
     this["calendar"] = (...args) => this.request("luma-calendar", ...args);
     this["calendarEvents"] = (...args) => this.request("luma-calendar-events", ...args);
     this["categories"] = (...args) => this.request("luma-categories", ...args);
@@ -35,5 +35,5 @@ export {
   CrawloraServerError
 };
 export { groups, operations, operationCount, OperationIds } from "./operations.js";
-export const VERSION = "0.2.0";
+export const VERSION = "0.3.0";
 export default LumaClient;

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 — 2026-11-30
+
+- Updated operation contracts: luma-calendar, luma-calendar-events, luma-category, luma-category-events, luma-discover, luma-event, luma-place-calendars, luma-place-events, luma-user, luma-user-events.
+
 ## 0.2.0 — 2026-11-30
 
 - Updated operation contracts: luma-calendar, luma-calendar-events, luma-categories, luma-category, luma-category-events, luma-discover, luma-event, luma-place, luma-place-calendars, luma-place-events, luma-places, luma-user, luma-user-events.

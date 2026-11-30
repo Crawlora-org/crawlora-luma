@@ -26,7 +26,7 @@ final class Client
     private ?\Closure $transport;
 
     public const PLATFORM = 'luma';
-    public const VERSION = '0.2.0';
+    public const VERSION = '0.3.0';
     public const OPERATION_COUNT = 13;
     public const OPERATION_IDS = ["luma-calendar", "luma-calendar-events", "luma-categories", "luma-category", "luma-category-events", "luma-discover", "luma-event", "luma-place", "luma-place-calendars", "luma-place-events", "luma-places", "luma-user", "luma-user-events"];
 
@@ -57,7 +57,7 @@ JSON, true, 512, JSON_THROW_ON_ERROR);
         $url = $this->buildUrl($operation, $params);
         $headers = [
             'x-api-key: ' . $this->apiKey,
-            'User-Agent: crawlora-luma-php/0.2.0',
+            'User-Agent: crawlora-luma-php/0.3.0',
             'Accept: ' . (in_array('text/plain', $operation['produces'], true) ? 'application/json, text/plain' : 'application/json'),
         ];
         if ($payload !== null) {

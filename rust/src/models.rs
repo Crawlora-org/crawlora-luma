@@ -43,6 +43,8 @@ pub struct ModelLumaCalendarDetailResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub event_start_ats: Option<Vec<String>>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(
         rename = "featured_items",
         default,
@@ -295,6 +297,8 @@ pub struct ModelLumaDiscoverCalendar {
         skip_serializing_if = "Option::is_none"
     )]
     pub event_count: Option<i64>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(
         rename = "follower_count",
         default,
@@ -341,6 +345,8 @@ pub struct ModelLumaDiscoverCategory {
         skip_serializing_if = "Option::is_none"
     )]
     pub event_count: Option<i64>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(
         rename = "num_upcoming_events",
         default,
@@ -471,6 +477,8 @@ pub struct ModelLumaEventDetailResponse {
     pub eth_address_requirement: Option<String>,
     #[serde(rename = "event", default, skip_serializing_if = "Option::is_none")]
     pub event: Option<ModelLumaPublicEvent>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(rename = "faqs", default, skip_serializing_if = "Option::is_none")]
     pub faqs: Option<serde_json::Value>,
     #[serde(
@@ -651,6 +659,8 @@ pub struct ModelLumaEventEntry {
     pub cover_image: Option<serde_json::Value>,
     #[serde(rename = "event", default, skip_serializing_if = "Option::is_none")]
     pub event: Option<ModelLumaPublicEvent>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(
         rename = "featured_city",
         default,
@@ -895,6 +905,12 @@ pub struct ModelLumaPlacesResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelLumaPublicCalendar {
+    #[serde(
+        rename = "access_level",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub access_level: Option<String>,
     #[serde(rename = "api_id", default, skip_serializing_if = "Option::is_none")]
     pub api_id: Option<String>,
     #[serde(
@@ -923,12 +939,26 @@ pub struct ModelLumaPublicCalendar {
         skip_serializing_if = "Option::is_none"
     )]
     pub event_submission_restriction: Option<String>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(
         rename = "instagram_handle",
         default,
         skip_serializing_if = "Option::is_none"
     )]
     pub instagram_handle: Option<String>,
+    #[serde(
+        rename = "is_blocked",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_blocked: Option<bool>,
+    #[serde(
+        rename = "is_personal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_personal: Option<bool>,
     #[serde(
         rename = "is_verified",
         default,
@@ -1033,6 +1063,8 @@ pub struct ModelLumaPublicEvent {
         skip_serializing_if = "Option::is_none"
     )]
     pub event_type: Option<String>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(
         rename = "geo_address_info",
         default,
@@ -1125,6 +1157,8 @@ pub struct ModelLumaPublicHost {
     pub avatar_url: Option<String>,
     #[serde(rename = "bio_short", default, skip_serializing_if = "Option::is_none")]
     pub bio_short: Option<String>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(
         rename = "first_name",
         default,
@@ -1479,6 +1513,8 @@ pub struct ModelLumaUserResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub event_hosted_count: Option<i64>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(rename = "joined_at", default, skip_serializing_if = "Option::is_none")]
     pub joined_at: Option<String>,
     #[serde(
