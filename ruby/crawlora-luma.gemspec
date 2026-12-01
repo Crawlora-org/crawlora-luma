@@ -4,7 +4,7 @@ Gem::Specification.new do |spec|
   spec.name = "crawlora-luma"
   spec.version = Crawlora::Luma::VERSION
   spec.summary = "Luma API client for Crawlora (13 endpoints)"
-  spec.description = "Ruby client for Crawlora's hosted Luma API. Covers public event, calendar, category, and place discovery across 13 endpoints."
+  spec.description = "Ruby client for Crawlora's hosted Luma API. Access public event, calendar, category, and place discovery. Requires a Crawlora API key."
   spec.authors = ["Crawlora"]
   spec.license = "MIT"
   spec.required_ruby_version = ">= 2.6"
